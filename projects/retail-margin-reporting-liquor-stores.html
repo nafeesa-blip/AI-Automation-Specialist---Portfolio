@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retail margin reporting for liquor stores: GP baselines, monthly reports &amp; tested pandas code | Nafeesa A. Portfolio</title>
+<meta name="description" content="A Python and pandas system for a multi-store liquor retailer: 12-month gross profit baselines per store, a one-page monthly GP report, an owner dashboard, hardened supplier invoice readers and a pytest suite for the order, margin and baseline maths.">
+<meta property="og:title" content="Retail margin reporting for liquor stores: GP baselines, monthly reports &amp; tested pandas code | Nafeesa A. Portfolio">
+<meta property="og:description" content="A Python and pandas system for a multi-store liquor retailer: 12-month gross profit baselines per store, a one-page monthly GP report, an owner dashboard, hardened supplier invoice readers and a pytest suite for the order, margin and baseline maths.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%232563eb%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="text-decoration:none"><b>Nafeesa A.</b></a><div><a class="l" href="../index.html#services">Services</a><a class="l" href="../ai-automation.html" aria-current="page">AI automation</a><a class="l" href="../data-annotation.html">Data annotation</a><a class="l" href="../ecommerce-listings.html">E-commerce listings</a><a class="l" href="../seo.html">SEO</a><a class="cta" href="../index.html#contact">Let’s talk</a></div></nav>
+<header class="page-hero">
+  <div class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="../ai-automation.html">AI automation</a><span>/</span><span>Retail margin reporting</span></div>
+  <span class="kicker">Case study</span>
+  <h1>Retail margin reporting for liquor stores: GP baselines, monthly reports &amp; tested pandas code</h1>
+  <span class="role">Python &amp; Data Developer | pandas, pytest &amp; retail analytics</span>
+  <p class="sub">An Australian liquor retailer had a working Python system for sales forecasts, weekly stock orders and supplier invoice checks, built for one store. I made it ready for more stores: a gross profit baseline for each store, a one-page monthly GP report, a dashboard for owners, tougher invoice readers and tests for every piece of margin maths.</p>
+  <div class="hero-row"><a class="btn" href="mailto:nafeesa.bizprospex@gmail.com?subject=Project enquiry: Retail margin reporting">Discuss a similar project →</a><button class="btn ghost copy-link" type="button" data-copy>Copy page link</button></div>
+  <div class="facts"><div class="fact"><span>Type</span><b>Fixed-price build, 2 weeks</b></div><div class="fact"><span>Stack</span><b>Python, pandas, pytest, Streamlit</b></div><div class="fact"><span>Data</span><b>12 months of POS sales + 3 suppliers’ invoices</b></div><div class="fact"><span>Status</span><b>Demonstration with sample data</b></div></div>
+</header>
+<main>
+<section class="tight white"><div class="gallery"><a class="figure" href="../images/retail-gp-arch.png" target="_blank" rel="noopener"><img src="../images/retail-gp-arch.png" alt="Architecture in three stages: POS sales, three supplier invoice readers and product matching; landed cost, a GP baseline per store and weekly orders, all covered by tests; then a monthly one-page GP report, invoice checks and an owner dashboard, with a pytest and GitHub Actions bar underneath" loading="eager"><span class="cap">Architecture: read sales and invoices, run the tested margin maths, then report to store owners.</span></a><a class="figure" href="../images/retail-gp-report.png" target="_blank" rel="noopener"><img src="../images/retail-gp-report.png" alt="One-page monthly GP report for Store 03, October 2026: net sales, gross profit, GP percent against the store's baseline, invoice issues to claim back, a GP by category table with gaps to baseline, and a chart of what moved GP percent" loading="lazy"><span class="cap">The monthly one-page GP report: actual vs baseline by category, and what moved it.</span></a><a class="figure" href="../images/retail-gp-tests.png" target="_blank" rel="noopener"><img src="../images/retail-gp-tests.png" alt="Test suite summary with 214 passing tests, coverage by module for orders, margin, baseline, invoice readers and reports, a pytest terminal run, and a table showing how the three supplier invoice readers improved, plus the checks run on every invoice" loading="lazy"><span class="cap">214 tests on every push, and the three invoice readers before and after hardening.</span></a></div></section>
+<section>
+  <div class="cs-grid">
+    <div class="cs-main">
+      <h2>The challenge</h2>
+      <p>The existing pandas code forecast sales, built the weekly stock order and checked supplier invoices for a single liquor store. It worked, but it had no tests, so nobody could change the order or margin logic without worrying about breaking it. Each supplier sent invoices in a different format and the readers failed quietly on page breaks, credit notes and changed headers, so some costs never reached the margin numbers. Owners also had no simple way to see whether a store’s gross profit was normal for the time of year or slipping, and the business was about to add more stores.</p>
+      <h2>The solution</h2>
+      <p>I started by writing tests around the maths that already worked, so the rest of the changes could be made safely. Then I fixed the invoice readers, built a 12-month GP baseline for each store from sales and invoices, and added a monthly one-page report and a small dashboard on top. Everything that is different between stores lives in a config file, so adding a store does not mean touching code.</p>
+      <h2>How it works</h2>
+      <ol class="flow"><li><b>Pin down the current maths</b>Before changing anything, I wrote characterisation tests on real past orders and invoices so the existing forecast, order and margin results were locked in. Any change that moved a number had to be explained.</li><li><b>Harden the three invoice readers</b>Each reader (PDF, CSV and fixed-width text) now returns the same Pydantic invoice-line model. Tables split across PDF pages are joined, credit notes and negative quantities are read, and a changed CSV header stops the import instead of being guessed. Line totals must add up to the invoice total to the cent, and an unreadable file is quarantined rather than half-loaded.</li><li><b>Work out true landed cost</b>Invoice lines are matched to store SKUs by supplier code, barcode and pack size. Cost per bottle is calculated ex GST, with freight, excise and supplier deals spread across the lines, using Decimal so cents never drift.</li><li><b>Build each store’s GP baseline</b>Twelve months of sales and landed costs give each store an expected GP% by category, week and season, with promo weeks and stock-take adjustments handled separately so they do not distort the normal level.</li><li><b>Explain the gap</b>Each month, actual GP% is compared with the baseline and the difference is split into cost changes, missed deals, promotions and sales mix, so owners see why margin moved, not only that it did.</li><li><b>Send the one-page report</b>On the 2nd of each month a PDF per store is built from a Jinja2 template and emailed: headline numbers, GP by category against baseline, what moved it, and invoice amounts to claim back.</li><li><b>Give owners a dashboard</b>A Streamlit dashboard shows GP by store, category and week, and lets an owner click from a category down to a product and the invoice line behind its cost.</li><li><b>Test everything, every push</b>pytest covers orders, margin, baseline and the readers, with Hypothesis property tests for the maths (for example, GP never exceeds sales and order quantities are always whole cartons). GitHub Actions runs the full suite on every push.</li></ol>
+      <h2>Technical challenges and how they were solved</h2>
+      <ul class="ticks"><li>Changing untested code safely: characterisation tests on real history first, refactoring second</li><li>Readers that failed quietly: one shared invoice model, strict total checks and a quarantine folder instead of silent gaps</li><li>Margins skewed by tax and pack sizes: costs worked out per bottle, ex GST, with excise and freight included</li><li>Seasonal swings in liquor sales: baselines by week and season, so December is compared with December, not with July</li><li>Rounding errors in money: Decimal for every currency value, with tests that totals match to the cent</li><li>More stores coming: store settings in config files, with a test that runs the whole pipeline for every configured store</li></ul>
+      <h2>Results</h2>
+      <ul class="ticks"><li>214 tests, with 97% coverage on the order, margin and baseline code, run on every push</li><li>Invoice lines read correctly went from about 91% to 99.6% across the three suppliers</li><li>Every store gets a one-page GP report on the 2nd of the month without anyone building it</li><li>Price rises and missed deals are flagged with the amount to claim back, about A$3,400 in the sample month</li><li>A new store is added with a config file and its 12 months of data, not new code</li></ul>
+      <p class="note">Demonstration build with sample data. Store, product and supplier names and all figures in the images are fictional.</p>
+      <div class="pager"><a href="excel-gis-infrastructure-asset-map.html"><span>← Previous project</span><b>Excel-to-GIS infrastructure asset map with AI data checks &amp; plain-English search</b></a><a class="next" href="ai-lead-intelligence-crm-automation.html"><span>Next project →</span><b>AI-powered lead intelligence &amp; CRM automation</b></a></div>
+    </div>
+    <aside class="cs-side">
+      <div class="side-card"><h3>Tools and technologies</h3><div class="chips"><span>Python</span><span>pandas</span><span>pytest</span><span>Hypothesis</span><span>pytest-cov</span><span>Pydantic</span><span>pdfplumber</span><span>RapidFuzz</span><span>Jinja2</span><span>WeasyPrint</span><span>Streamlit</span><span>Plotly</span><span>GitHub Actions</span><span>Git</span><span>Claude Code</span></div></div>
+      <div class="side-card dark"><h3>Not sure where your margin goes?</h3><p>Send me a month of sales and a few supplier invoices. I’ll show you what a GP baseline and a one-page report would look like for your stores.</p><a class="btn" href="mailto:nafeesa.bizprospex@gmail.com?subject=Project enquiry: Retail margin reporting">Start a project</a></div>
+    </aside>
+  </div>
+</section>
+<section class="white">
+  <span class="kicker">More work</span>
+  <h2>Other projects</h2>
+  <div class="more-grid"><a class="more-card" href="excel-gis-infrastructure-asset-map.html"><img src="../images/gis-asset-map-arch.png" alt="" loading="lazy"><div><span>GIS · Python + AI</span><b>Excel-to-GIS infrastructure asset map with AI data checks &amp; plain-English search</b><p>Nine team spreadsheets turned into one live ArcGIS map, with AI column mapping and row-by-row checks.</p></div></a><a class="more-card" href="hiring-trigger-lead-system.html"><img src="../images/hiring-trigger-architecture.png" alt="" loading="lazy"><div><span>Python · Lead generation</span><b>Automated hiring-trigger lead system: agencies hiring salespeople, straight into Instantly</b><p>Agencies hiring sales roles found, checked and sent to Instantly as ready-to-email leads.</p></div></a><a class="more-card" href="windows-invoice-generator.html"><img src="../images/invoice-generator-workflow.png" alt="" loading="lazy"><div><span>Python · PDF</span><b>Custom Windows invoice generator with PDF export</b><p>A desktop tool that turns invoice details into a clean PDF in a few clicks.</p></div></a></div>
+</section>
+</main>
+<footer><span>© <span id="y"></span> Nafeesa A. AI Automation Specialist.</span><div><a class="pill" href="../index.html" style="text-decoration:none">Home</a><a class="pill" href="mailto:nafeesa.bizprospex@gmail.com" style="text-decoration:none">Email me</a></div></footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+var bar=document.getElementById('bar'),nav=document.getElementById('nav'),R=document.documentElement;
+function onScroll(){var h=R.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';nav.classList.toggle('solid',scrollY>40)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){var t=b.textContent;function done(){b.textContent='Link copied';setTimeout(function(){b.textContent=t},1800)}
+ if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(done,function(){prompt('Copy this link',location.href)})}else{prompt('Copy this link',location.href)}}});
+</script>
+</body>
+</html>
