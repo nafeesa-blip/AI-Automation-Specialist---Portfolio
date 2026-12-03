@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live demo: self-serve intake, AI assistant &amp; self-paced program delivery for a nonprofit | Nafeesa A. Portfolio</title>
+<meta name="description" content="A working, clickable demo of one adult-education program automated end to end: online application, eligibility screening, enrollment logged in the CRM, a 24/7 AI assistant with staff handoff in Microsoft Teams, self-paced lessons with progress tracking and reminders, and a certificate on completion.">
+<meta property="og:title" content="Live demo: self-serve intake, AI assistant &amp; self-paced program delivery for a nonprofit | Nafeesa A. Portfolio">
+<meta property="og:description" content="Apply, get screened, ask the AI assistant, finish three lessons and download a certificate, while watching the CRM record, automation log and Teams handoffs update live.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%232563eb%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ---------- live demo ---------- */
+.demo-head{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:flex-end;margin-bottom:1.4rem}
+.demo-head h2{margin:0}
+.demo-head p{margin:.4rem 0 0;color:var(--muted);max-width:44rem}
+.live{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .75rem;border-radius:99px;background:#dcfce7;color:#166534;font:700 .75rem Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+.demo{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.pane-top{display:flex;align-items:center;gap:.6rem;padding:.75rem 1rem;border-bottom:1px solid var(--line);background:#fbfcfe;font-size:.8rem;color:var(--muted)}
+.pane-top b{color:var(--ink);font:700 .85rem 'Plus Jakarta Sans',sans-serif}
+.pane-top .sp{margin-left:auto}
+.dots{display:flex;gap:.3rem}.dots i{width:9px;height:9px;border-radius:50%;background:#e2e8f0}
+.tabs{display:flex;gap:.25rem;padding:.5rem .6rem 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .8rem;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font:600 .84rem Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .n{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--accent);font-size:.72rem}
+.tab.done .n{background:#16a34a;color:#fff}
+.tab .badge{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ef4444;color:#fff;font-size:.68rem;display:none;place-items:center}
+.tab .badge.on{display:inline-grid}
+.view{display:none;padding:1.2rem;min-height:560px}
+.view.on{display:block}
+.view h3{font-size:1.15rem;margin-bottom:.3rem}
+.view .hint{color:var(--muted);font-size:.88rem;margin:0 0 1rem}
+/* form */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.fgrid .full{grid-column:1/-1}
+.fld label{display:block;font:600 .78rem Inter,sans-serif;color:#3d4b5f;margin-bottom:.25rem}
+.fld input,.fld select,.fld textarea{width:100%;padding:.6rem .7rem;border:1px solid var(--line-2);border-radius:10px;background:#fff;font:400 .9rem Inter,sans-serif;color:var(--ink)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.fld textarea{resize:vertical;min-height:64px}
+.chk{display:flex;gap:.55rem;align-items:flex-start;font-size:.84rem;color:#3d4b5f}
+.chk input{margin-top:.25rem;accent-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+.sbtn{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1rem;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;font:600 .86rem Inter,sans-serif;cursor:pointer}
+.sbtn:hover{background:var(--accent-d)}
+.sbtn.ghost{background:#fff;color:var(--ink);border-color:var(--line-2)}
+.sbtn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.sbtn.ok{background:#16a34a;border-color:#16a34a}
+.sbtn.no{background:#fff;color:#b91c1c;border-color:#fca5a5}
+.sbtn:disabled{opacity:.45;cursor:not-allowed}
+.presets{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.presets span{font-size:.78rem;color:var(--muted);align-self:center;margin-right:.2rem}
+.preset{padding:.3rem .7rem;border:1px dashed var(--line-2);border-radius:99px;background:#fff;font:500 .78rem Inter,sans-serif;color:#3d4b5f;cursor:pointer}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.result{border-radius:14px;padding:1rem 1.1rem;margin-top:1rem;border:1px solid}
+.result h4{margin:0 0 .3rem;font-size:1rem}
+.result p{margin:.2rem 0;font-size:.88rem}
+.result.ok{background:#f0fdf4;border-color:#bbf7d0}
+.result.wait{background:#fffbeb;border-color:#fde68a}
+.result.no{background:#fef2f2;border-color:#fecaca}
+.result ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.86rem}
+/* chat */
+.chan{display:flex;gap:.3rem;margin-bottom:.7rem}
+.chan button{padding:.3rem .7rem;border:1px solid var(--line-2);border-radius:99px;background:#fff;font:600 .76rem Inter,sans-serif;color:var(--muted);cursor:pointer}
+.chan button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chat{height:360px;overflow-y:auto;padding:.8rem;border:1px solid var(--line);border-radius:14px;background:#f8fafc;display:flex;flex-direction:column;gap:.55rem}
+.msg{max-width:85%;padding:.55rem .8rem;border-radius:14px;font-size:.87rem;line-height:1.5;white-space:pre-line}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--accent);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.staff{background:#ede9fe;border:1px solid #ddd6fe;border-bottom-left-radius:4px;align-self:flex-start}
+.msg.sys{align-self:center;background:none;color:var(--muted);font-size:.75rem;padding:.1rem}
+.msg small{display:block;font-size:.7rem;opacity:.7;margin-bottom:.15rem;font-weight:600}
+.chips-q{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0}
+.chips-q button{padding:.3rem .65rem;border:1px solid #c7d7f5;border-radius:99px;background:var(--soft);color:var(--accent-d);font:500 .76rem Inter,sans-serif;cursor:pointer}
+.chat-in{display:flex;gap:.5rem}
+.chat-in input{flex:1;min-width:0;padding:.6rem .75rem;border:1px solid var(--line-2);border-radius:10px;font:400 .9rem Inter,sans-serif}
+.typing{display:inline-flex;gap:3px}.typing i{width:6px;height:6px;border-radius:50%;background:#94a3b8;animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{opacity:.25}}
+/* learn */
+.prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:.4rem 0 1rem}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#60a5fa,var(--accent));transition:width .5s}
+.lessons{display:grid;gap:.6rem}
+.lesson{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lesson-h{display:flex;align-items:center;gap:.7rem;width:100%;padding:.8rem 1rem;border:0;background:#fff;text-align:left;cursor:pointer;font:600 .9rem Inter,sans-serif;color:var(--ink)}
+.lesson-h:disabled{cursor:not-allowed;color:#94a3b8}
+.lesson-h .st{margin-left:auto;font-size:.74rem;font-weight:600;padding:.15rem .55rem;border-radius:99px;background:var(--soft);color:var(--accent-d)}
+.lesson-h .st.d{background:#dcfce7;color:#166534}
+.lesson-h .st.l{background:#f1f5f9;color:#94a3b8}
+.lesson-b{display:none;padding:0 1rem 1rem;font-size:.88rem;color:#334155}
+.lesson.open .lesson-b{display:block}
+.vid{display:flex;align-items:center;gap:.8rem;padding:.8rem;border-radius:12px;background:var(--navy);color:#cbd5e1;font-size:.8rem;margin:.2rem 0 .8rem}
+.vid b{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff}
+.quiz{margin-top:.8rem;padding:.8rem;border-radius:12px;background:#f8fafc;border:1px solid var(--line)}
+.quiz p{margin:.1rem 0 .35rem;font-weight:600}
+.quiz label{display:flex;gap:.45rem;font-size:.85rem;padding:.15rem 0;cursor:pointer}
+.quiz label input{accent-color:var(--accent)}
+.qfb{font-size:.84rem;margin-top:.5rem}
+.locked{padding:1.4rem;text-align:center;color:var(--muted);border:1px dashed var(--line-2);border-radius:14px;font-size:.9rem}
+.sched{display:grid;gap:.4rem;margin-top:1rem;font-size:.82rem}
+.sched div{display:flex;gap:.6rem;align-items:center;padding:.45rem .7rem;border-radius:10px;background:#f8fafc;border:1px solid var(--line)}
+.sched div.sent{background:#f0fdf4;border-color:#bbf7d0}
+.sched em{font-style:normal;margin-left:auto;color:var(--muted);font-size:.75rem}
+/* certificate */
+.cert-wrap{border:1px solid var(--line);border-radius:14px;padding:.6rem;background:#f8fafc}
+.cert-wrap canvas{display:block;width:100%;height:auto;border-radius:8px}
+/* staff side */
+.crm{font-size:.84rem}
+.crm-h{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem}
+.av{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#e0e7ff;color:#3730a3;font:700 .95rem 'Plus Jakarta Sans',sans-serif}
+.crm-h b{display:block;font-size:.98rem}
+.crm-h span{color:var(--muted);font-size:.78rem}
+.stage{margin-left:auto;padding:.25rem .7rem;border-radius:99px;font:700 .72rem Inter,sans-serif;background:#f1f5f9;color:#475569;white-space:nowrap}
+.stage.s-enrolled,.stage.s-in-progress{background:#dbeafe;color:#1e40af}
+.stage.s-completed{background:#dcfce7;color:#166534}
+.stage.s-review{background:#fef3c7;color:#92400e}
+.stage.s-ineligible{background:#fee2e2;color:#991b1b}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;padding:.8rem;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem}
+.kv span{color:var(--muted)}
+.kv b{font-weight:600;word-break:break-word}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.tl li{display:flex;gap:.55rem;font-size:.8rem;line-height:1.4}
+.tl li time{flex:none;color:#94a3b8;font-variant-numeric:tabular-nums;width:3.6rem}
+.empty{padding:2rem 1rem;text-align:center;color:var(--muted);font-size:.88rem;border:1px dashed var(--line-2);border-radius:12px}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;max-height:540px;overflow-y:auto}
+.log li{display:grid;grid-template-columns:auto 1fr;gap:.15rem .6rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;font-size:.8rem;animation:dfi .35s ease}
+.log li .tool{grid-row:span 2;align-self:start;padding:.15rem .45rem;border-radius:6px;font:700 .66rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.log li b{font-weight:600}
+.log li small{color:var(--muted)}
+.t-forms{background:#fef3c7;color:#92400e}.t-n8n{background:#ffe4e6;color:#be123c}.t-crm{background:#dbeafe;color:#1e40af}.t-lms{background:#ede9fe;color:#5b21b6}.t-msg{background:#dcfce7;color:#166534}.t-teams{background:#e0e7ff;color:#3730a3}.t-ai{background:#cffafe;color:#155e75}.t-drive{background:#e0f2fe;color:#075985}
+@keyframes dfi{from{opacity:0;transform:translateY(-4px)}}
+.teams{display:grid;gap:.6rem}
+.tcard{border:1px solid #c7d2fe;border-left:4px solid #6366f1;border-radius:10px;padding:.75rem .85rem;font-size:.84rem;background:#fff;animation:dfi .35s ease}
+.tcard h5{margin:0 0 .25rem;font:700 .88rem 'Plus Jakarta Sans',sans-serif}
+.tcard p{margin:.15rem 0;color:#334155}
+.tcard .meta{color:var(--muted);font-size:.74rem}
+.tcard .acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.tcard .acts input{flex:1;min-width:8rem;padding:.45rem .6rem;border:1px solid var(--line-2);border-radius:8px;font:400 .82rem Inter,sans-serif}
+.tcard.closed{border-left-color:#16a34a;opacity:.8}
+.out{display:grid;gap:.55rem}
+.mail{border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;font-size:.82rem;animation:dfi .35s ease}
+.mail .mh{display:flex;gap:.5rem;align-items:center;margin-bottom:.2rem}
+.mail .ch{padding:.1rem .45rem;border-radius:6px;font:700 .66rem Inter,sans-serif;text-transform:uppercase;background:#f1f5f9;color:#475569}
+.mail .ch.sms{background:#dcfce7;color:#166534}
+.mail b{font-weight:600}
+.mail p{margin:.2rem 0 0;color:#475569;white-space:pre-line}
+.mail time{margin-left:auto;color:#94a3b8;font-size:.72rem}
+.demo-foot{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-top:1rem;font-size:.82rem;color:var(--muted)}
+.hitl{width:100%;border-collapse:collapse;font-size:.9rem;margin:.4rem 0 1rem}
+.hitl th,.hitl td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+.hitl th{font:700 .78rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.hitl td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:1000px){.demo{grid-template-columns:1fr}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}.view{padding:1rem;min-height:0}.chat{height:320px}.hitl td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="text-decoration:none"><b>Nafeesa A.</b></a><div><a class="l" href="../index.html#services">Services</a><a class="l" href="../ai-automation.html" aria-current="page">AI automation</a><a class="l" href="../data-annotation.html">Data annotation</a><a class="l" href="../ecommerce-listings.html">E-commerce listings</a><a class="l" href="../seo.html">SEO</a><a class="cta" href="../index.html#contact">Let’s talk</a></div></nav>
+<header class="page-hero">
+  <div class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="../ai-automation.html">AI automation</a><span>/</span><span>Nonprofit program automation (live demo)</span></div>
+  <span class="kicker">Live demo</span>
+  <h1>Self-serve intake, a 24/7 AI assistant &amp; self-paced program delivery for a nonprofit</h1>
+  <span class="role">AI Automation Specialist | Zoho CRM, n8n, AI assistants &amp; LMS automation</span>
+  <p class="sub">Adult-education nonprofits often run intake, questions and every class live over Zoom, so staff time caps how many people they can serve. This demo shows one program automated from application to certificate: you apply, get screened, ask the assistant questions, finish the lessons and download your certificate, while the panel on the right shows what lands in the CRM, what the automation does, and when a staff member is pulled in on Teams.</p>
+  <div class="hero-row"><a class="btn" href="#demo">Try the live demo ↓</a><button class="btn ghost copy-link" type="button" data-copy>Copy page link</button></div>
+  <div class="facts"><div class="fact"><span>Scope</span><b>One program, application to certificate</b></div><div class="fact"><span>Stack (production)</span><b>Zoho Forms, CRM, SalesIQ, Desk · n8n · TrainerCentral · Teams · OneDrive</b></div><div class="fact"><span>Participants</span><b>Adults 18+</b></div><div class="fact"><span>Status</span><b>Interactive demo, runs in your browser</b></div></div>
+</header>
+<main>
+<section class="tight white" id="demo">
+  <div class="demo-head">
+    <div><span class="live">Live demo</span><h2 style="margin-top:.7rem">Try it as a participant</h2><p>Work through the four steps on the left. Everything the automation would write to Zoho CRM, send by email or text, or escalate to staff in Microsoft Teams appears on the right as it happens. Try the “needs review” applicant or ask the assistant for a person to see the handoff.</p></div>
+    <button class="sbtn ghost" type="button" id="reset">↺ Reset demo</button>
+  </div>
+  <div class="demo">
+    <!-- participant side -->
+    <div class="pane">
+      <div class="pane-top"><span class="dots"><i></i><i></i><i></i></span><b>Participant portal</b><span class="sp">learn.example.org</span></div>
+      <div class="tabs" role="tablist" aria-label="Participant steps">
+        <button class="tab on" data-v="apply" role="tab"><span class="n">1</span>Apply</button>
+        <button class="tab" data-v="chat" role="tab"><span class="n">2</span>Ask the assistant</button>
+        <button class="tab" data-v="learn" role="tab"><span class="n">3</span>Lessons</button>
+        <button class="tab" data-v="cert" role="tab"><span class="n">4</span>Certificate</button>
+      </div>
+
+      <div class="view on" id="v-apply">
+        <h3>Apply: AI Literacy for Work</h3>
+        <p class="hint">Free, self-paced, about 90 minutes. Takes 2 minutes to apply.</p>
+        <div class="presets"><span>Quick fill:</span><button class="preset" type="button" data-p="ok">Eligible applicant</button><button class="preset" type="button" data-p="review">Needs staff review</button><button class="preset" type="button" data-p="no">Not eligible</button></div>
+        <form id="appForm" novalidate>
+          <div class="fgrid">
+            <div class="fld"><label for="f-first">First name</label><input id="f-first" required autocomplete="off"></div>
+            <div class="fld"><label for="f-last">Last name</label><input id="f-last" required autocomplete="off"></div>
+            <div class="fld"><label for="f-email">Email</label><input id="f-email" type="email" required autocomplete="off"></div>
+            <div class="fld"><label for="f-phone">Mobile (for text reminders)</label><input id="f-phone" autocomplete="off"></div>
+            <div class="fld"><label for="f-dob">Date of birth</label><input id="f-dob" type="date" required></div>
+            <div class="fld"><label for="f-zip">ZIP code</label><input id="f-zip" inputmode="numeric" maxlength="5" required autocomplete="off"></div>
+            <div class="fld"><label for="f-prog">Program</label><select id="f-prog"><option value="ai">AI Literacy for Work</option><option value="work">Workforce Readiness</option><option value="mbe">MBE Certification Support</option><option value="ent">Entrepreneurship Basics</option></select></div>
+            <div class="fld"><label for="f-emp">Employment status</label><select id="f-emp"><option>Employed full time</option><option>Employed part time</option><option>Looking for work</option><option>Self-employed / business owner</option><option>Student</option><option>Retired</option></select></div>
+            <div class="fld full"><label for="f-goal">What do you hope to get from the program?</label><textarea id="f-goal"></textarea></div>
+            <div class="full chk"><input type="checkbox" id="f-sms"><label for="f-sms">Text me reminders and updates (reply STOP any time)</label></div>
+            <div class="full chk"><input type="checkbox" id="f-consent"><label for="f-consent">I confirm the information is accurate and agree to the privacy notice.</label></div>
+          </div>
+          <div class="row"><button class="sbtn" type="submit">Submit application</button><span id="formErr" style="color:#b91c1c;font-size:.84rem"></span></div>
+        </form>
+        <div id="applyResult"></div>
+      </div>
+
+      <div class="view" id="v-chat">
+        <h3>Ask the assistant</h3>
+        <p class="hint">Answers 24/7 from the program knowledge base, checks your application status, and passes you to a staff member when needed.</p>
+        <div class="chan" role="group" aria-label="Channel"><button class="on" data-c="Website chat">Website</button><button data-c="Email">Email</button><button data-c="Text (SMS)">Text</button></div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="chips-q" id="sugg"></div>
+        <form class="chat-in" id="chatForm"><input id="chatIn" placeholder="Type a question…" autocomplete="off" aria-label="Your question"><button class="sbtn" type="submit">Send</button></form>
+      </div>
+
+      <div class="view" id="v-learn">
+        <h3>AI Literacy for Work</h3>
+        <div id="learnBody"></div>
+      </div>
+
+      <div class="view" id="v-cert">
+        <h3>Your certificate</h3>
+        <div id="certBody"></div>
+      </div>
+    </div>
+
+    <!-- staff side -->
+    <div class="pane">
+      <div class="pane-top"><span class="dots"><i></i><i></i><i></i></span><b>Behind the scenes</b><span class="sp">what staff and the automation see</span></div>
+      <div class="tabs" role="tablist" aria-label="Behind the scenes">
+        <button class="tab on" data-s="crm" role="tab">Zoho CRM</button>
+        <button class="tab" data-s="log" role="tab">Automation log <span class="badge" id="b-log"></span></button>
+        <button class="tab" data-s="teams" role="tab">Teams handoffs <span class="badge" id="b-teams"></span></button>
+        <button class="tab" data-s="out" role="tab">Messages sent <span class="badge" id="b-out"></span></button>
+      </div>
+      <div class="view on" id="s-crm"><div id="crmBody"></div></div>
+      <div class="view" id="s-log"><ul class="log" id="logList"></ul><div class="empty" id="logEmpty">Nothing has run yet. Submit an application to start the workflow.</div></div>
+      <div class="view" id="s-teams"><div class="teams" id="teamsList"></div><div class="empty" id="teamsEmpty">No handoffs. Staff are only pulled in when an applicant needs review, a participant asks for a person, the assistant is unsure, or someone stops making progress.</div></div>
+      <div class="view" id="s-out"><div class="out" id="outList"></div><div class="empty" id="outEmpty">No emails or texts sent yet.</div></div>
+    </div>
+  </div>
+  <div class="demo-foot"><span>Demo note: everything runs in your browser and nothing you type is sent anywhere. Zoho, Teams, the LMS and SMS calls are simulated and shown on the right; the assistant answers from a small built-in knowledge base.</span><a href="#how" style="color:var(--accent);font-weight:600">How the real build works ↓</a></div>
+</section>
+
+<section id="how">
+  <div class="cs-grid">
+    <div class="cs-main">
+      <h2>The challenge</h2>
+      <p>The brief: a nonprofit runs adult programs in AI literacy, workforce readiness, MBE certification support and entrepreneurship. Staff take every application by hand, answer the same questions over email and phone, and teach every session live on Zoom. They want a self-serve experience that runs on its own, with staff stepping in only when a person really needs them, all tracked in the Zoho CRM they already use. The first milestone is one program automated end to end, from application to certificate.</p>
+      <h2>The solution</h2>
+      <p>The demo above is that first milestone. Zoho stays the system of record, n8n runs the logic between tools so every rule is visible and easy to change, the AI assistant answers from an approved knowledge base and checks status in the CRM, and the live Zoom sessions become short self-paced lessons in an LMS that syncs progress back to Zoho. Staff get a Teams card only for the cases that need a human.</p>
+      <h2>How it works</h2>
+      <ol class="flow">
+        <li><b>Application (Zoho Forms)</b>One form per program, mobile friendly, with consent and SMS opt-in. On submit, a webhook sends the answers to n8n.</li>
+        <li><b>Eligibility screening (n8n)</b>Plain rules, kept in one config table staff can edit: age 18+, service area by ZIP, program-specific checks (for example, MBE support needs an existing business). Each applicant is routed to one of three outcomes: enroll, staff review or a kind decline with referrals.</li>
+        <li><b>CRM record (Zoho CRM)</b>The contact is created or updated (matched on email, so no duplicates), and an Enrollment record holds program, cohort, stage, progress and certificate ID. Every step is added to the timeline.</li>
+        <li><b>Enrollment &amp; confirmation</b>The learner is enrolled in the course in TrainerCentral and gets a confirmation email with a login link and, if they opted in, a text.</li>
+        <li><b>24/7 assistant (Zoho SalesIQ + Zia, or Claude via n8n)</b>The same assistant answers on the website, email (through Zoho Desk) and text. It answers only from the approved knowledge base, looks up status in the CRM after verifying the email, and hands off to Teams with a short summary when it should.</li>
+        <li><b>Self-paced lessons (TrainerCentral)</b>Each live Zoom session becomes a short video lesson with a knowledge check. Completion and quiz scores sync back to the CRM.</li>
+        <li><b>Reminders &amp; progress tracking</b>A daily n8n job checks progress: a nudge after 3 days without activity, a second nudge after 7, and a staff alert in Teams if someone is still stuck, so a person reaches out before they drop off.</li>
+        <li><b>Certificate</b>When the last lesson is passed, a certificate with a unique ID is generated, emailed, saved to OneDrive and linked on the CRM record, and the stage moves to Completed.</li>
+      </ol>
+      <h2>Tools for the assistant and the lessons, and why</h2>
+      <ul class="ticks">
+        <li><b>Assistant: Zoho SalesIQ with Zia</b> on the website, because it already lives in Zoho and sees CRM data natively. For answers that need more judgement, n8n calls Claude with the knowledge base and strict rules, and the same flow serves Zoho Desk email and SMS.</li>
+        <li><b>Lessons: Zoho TrainerCentral</b>, Zoho’s own LMS, so enrollment, progress and completion sync with CRM without extra glue. Thinkific or LearnWorlds also work through n8n if a richer course player is needed.</li>
+        <li><b>Orchestration: n8n</b> (self-hosted or cloud) rather than Make, because rules are easy to read, there are no per-operation fees at nonprofit volumes, and staff can see every run.</li>
+        <li><b>Staff handoff: Microsoft Teams</b> adaptive cards with the summary and buttons (approve, decline, reply), so staff act without logging into another tool. Files and certificates go to OneDrive.</li>
+      </ul>
+      <h2>Where a human stays in the loop</h2>
+      <div class="cs-table" style="overflow-x:auto"><table class="hitl"><thead><tr><th>Moment</th><th>What happens</th></tr></thead><tbody>
+        <tr><td>Borderline eligibility</td><td>Outside the service area, missing documents or program-specific doubts go to a Teams card. Staff approve or decline in one click and the flow carries on.</td></tr>
+        <tr><td>Asked for a person</td><td>Any “talk to someone”, complaint, accessibility or accommodation request goes straight to staff with the conversation summary.</td></tr>
+        <tr><td>Assistant unsure</td><td>If the question is not covered by the knowledge base, the assistant says so and hands off instead of guessing.</td></tr>
+        <tr><td>Sensitive topics</td><td>Personal hardship, legal, financial or crisis messages are never answered by AI; they go to staff right away.</td></tr>
+        <tr><td>Stalled progress</td><td>After two automatic reminders, staff get an alert to call or message the participant personally.</td></tr>
+        <tr><td>Content changes</td><td>Staff own the knowledge base and lesson content; the assistant only uses approved answers.</td></tr>
+      </tbody></table></div>
+      <h2>What the first milestone delivers</h2>
+      <ul class="ticks"><li>One program running end to end without staff for the normal path: apply, enroll, learn, certificate</li><li>Every applicant and participant tracked in Zoho CRM with stage, progress and certificate</li><li>Staff time spent only on reviews, handoffs and people who are stuck</li><li>A setup that copies to the remaining programs: new form, new rules row, new course</li></ul>
+      <p class="note">Interactive demo built to show the approach. The organization, people and data are fictional, and the integrations are simulated in the browser. The production build connects to the real Zoho, n8n, LMS and Teams accounts.</p>
+      <div class="pager"><a href="retail-margin-reporting-liquor-stores.html"><span>← Previous project</span><b>Retail margin reporting for liquor stores: GP baselines, monthly reports &amp; tested pandas code</b></a><a class="next" href="ai-lead-intelligence-crm-automation.html"><span>Next project →</span><b>AI-powered lead intelligence &amp; CRM automation</b></a></div>
+    </div>
+    <aside class="cs-side">
+      <div class="side-card"><h3>Tools and technologies</h3><div class="chips"><span>Zoho Forms</span><span>Zoho CRM</span><span>Zoho SalesIQ</span><span>Zia</span><span>Zoho Desk</span><span>Zoho TrainerCentral</span><span>n8n</span><span>Make</span><span>Claude API</span><span>Microsoft Teams</span><span>OneDrive</span><span>Twilio SMS</span><span>Webhooks</span></div></div>
+      <div class="side-card dark"><h3>Still running programs on Zoom?</h3><p>Tell me which program you want to automate first. I’ll map the intake rules, the questions people ask most, and the lessons, and show you the first version on your own Zoho account.</p><a class="btn" href="mailto:nafeesa.bizprospex@gmail.com?subject=Project enquiry: Nonprofit program automation">Start a project</a></div>
+    </aside>
+  </div>
+</section>
+<section class="white">
+  <span class="kicker">More work</span>
+  <h2>Other projects</h2>
+  <div class="more-grid"><a class="more-card" href="shopify-rag-support-chatbot.html"><img src="../images/rag-chatbot-architecture.png" alt="" loading="lazy"><div><span>Python · RAG chatbot</span><b>Shopify RAG support chatbot</b><p>A support assistant that answers from the store’s own content and hands off to a person.</p></div></a><a class="more-card" href="webinar-lead-automation.html"><img src="../images/webinar-lead-automation.png" alt="" loading="lazy"><div><span>n8n · Reminders</span><b>Webinar lead automation</b><p>Registrations routed to advisors with 24 hour and 1 hour reminders.</p></div></a><a class="more-card" href="crm-lead-scoring-follow-up.html"><img src="../images/crm-lead-scoring-workflow.png" alt="" loading="lazy"><div><span>n8n · CRM</span><b>CRM lead scoring &amp; follow-up</b><p>AI scoring, CRM sync and a follow-up sequence that stops on reply.</p></div></a></div>
+</section>
+</main>
+<footer><span>© <span id="y"></span> Nafeesa A. AI Automation Specialist.</span><div><a class="pill" href="../index.html" style="text-decoration:none">Home</a><a class="pill" href="mailto:nafeesa.bizprospex@gmail.com" style="text-decoration:none">Email me</a></div></footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+var bar=document.getElementById('bar'),nav=document.getElementById('nav'),R=document.documentElement;
+function onScroll(){var h=R.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';nav.classList.toggle('solid',scrollY>40)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){var t=b.textContent;function done(){b.textContent='Link copied';setTimeout(function(){b.textContent=t},1800)}
+ if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(done,function(){prompt('Copy this link',location.href)})}else{prompt('Copy this link',location.href)}}});
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var PROGRAMS={ai:'AI Literacy for Work',work:'Workforce Readiness',mbe:'MBE Certification Support',ent:'Entrepreneurship Basics'};
+var SERVICE_ZIP=/^43(0|1|2)\d\d$/; // central Ohio service area (demo rule)
+var OHIO_ZIP=/^4[3-5]\d\d\d$/;
+var S; // state
+var clockMin;
+function fresh(){return{person:null,stage:null,cohort:null,enrollId:null,progress:[false,false,false],certId:null,timeline:[],log:[],teams:[],out:[],chatChannel:'Website chat',chat:[],dayOffset:0,reminders:[],handoffOpen:null,seen:{log:0,teams:0,out:0}}}
+function now(){clockMin+=1;var d=new Date(2026,0,12,9,0);d.setMinutes(d.getMinutes()+clockMin);return d}
+function hhmm(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function dayLabel(){return S.dayOffset?'Day '+S.dayOffset+' ':''}
+
+/* ---------- tabs ---------- */
+function bindTabs(attr,prefix){document.querySelectorAll('.tab[data-'+attr+']').forEach(function(t){t.addEventListener('click',function(){show(attr,prefix,t.dataset[attr])})})}
+function show(attr,prefix,name){document.querySelectorAll('.tab[data-'+attr+']').forEach(function(t){t.classList.toggle('on',t.dataset[attr]===name)});
+ document.querySelectorAll('[id^="'+prefix+'-"]').forEach(function(v){if(v.classList.contains('view'))v.classList.toggle('on',v.id===prefix+'-'+name)});
+ if(attr==='s'){S.seen[name]=(name==='log'?S.log.length:name==='teams'?S.teams.length:name==='out'?S.out.length:0);badges()}
+ if(attr==='v'&&name==='chat'){var c=$('chat');c.scrollTop=c.scrollHeight}}
+bindTabs('v','v');bindTabs('s','s');
+function activeStaff(){var t=document.querySelector('.tab.on[data-s]');return t?t.dataset.s:'crm'}
+function badges(){['log','teams','out'].forEach(function(k){var n=S[k].length-S.seen[k];if(activeStaff()===k){S.seen[k]=S[k].length;n=0}var b=$('b-'+k);b.textContent=n;b.classList.toggle('on',n>0)})}
+
+/* ---------- staff side writers ---------- */
+function log(tool,cls,title,detail){S.log.push({t:hhmm(now()),day:dayLabel(),tool:tool,cls:cls,title:title,detail:detail||''});renderLog()}
+function timeline(text){S.timeline.push({t:dayLabel()+hhmm(now()),text:text});renderCRM()}
+function send(ch,to,subject,body){S.out.push({t:dayLabel()+hhmm(now()),ch:ch,to:to,subject:subject,body:body});renderOut()}
+function renderLog(){var ul=$('logList');ul.innerHTML=S.log.slice().reverse().map(function(e){return'<li><span class="tool '+e.cls+'">'+esc(e.tool)+'</span><b>'+esc(e.title)+'</b><small>'+esc(e.day+e.t)+(e.detail?' · '+esc(e.detail):'')+'</small></li>'}).join('');$('logEmpty').style.display=S.log.length?'none':'block';badges()}
+function renderOut(){$('outList').innerHTML=S.out.slice().reverse().map(function(m){return'<div class="mail"><div class="mh"><span class="ch'+(m.ch==='SMS'?' sms':'')+'">'+m.ch+'</span><b>'+esc(m.subject)+'</b><time>'+esc(m.t)+'</time></div><small style="color:var(--muted)">To: '+esc(m.to)+'</small><p>'+esc(m.body)+'</p></div>'}).join('');$('outEmpty').style.display=S.out.length?'none':'block';badges()}
+var STAGE_CLS={'Enrolled':'s-enrolled','In progress':'s-in-progress','Completed':'s-completed','Needs review':'s-review','Not eligible':'s-ineligible','Declined':'s-ineligible'};
+function renderCRM(){var b=$('crmBody');if(!S.person){b.innerHTML='<div class="empty">No record yet. When an application is submitted, the contact and enrollment are created here in Zoho CRM.</div>';return}
+ var p=S.person,done=S.progress.filter(Boolean).length;
+ b.innerHTML='<div class="crm"><div class="crm-h"><span class="av">'+esc((p.first[0]||'')+(p.last[0]||'')).toUpperCase()+'</span><div><b>'+esc(p.first+' '+p.last)+'</b><span>Contact · '+esc(p.email)+'</span></div><span class="stage '+(STAGE_CLS[S.stage]||'')+'">'+esc(S.stage)+'</span></div>'+
+ '<div class="kv"><span>Program</span><b>'+esc(PROGRAMS[p.prog])+'</b><span>Enrollment ID</span><b>'+esc(S.enrollId||'—')+'</b><span>Cohort</span><b>'+esc(S.cohort||'—')+'</b><span>Age / ZIP</span><b>'+esc(p.age+' / '+p.zip)+'</b><span>Employment</span><b>'+esc(p.emp)+'</b><span>SMS opt-in</span><b>'+(p.sms?'Yes':'No')+'</b><span>Progress</span><b>'+(S.enrollId?done+' of 3 lessons ('+Math.round(done/3*100)+'%)':'—')+'</b><span>Certificate</span><b>'+esc(S.certId||'—')+'</b><span>Owner</span><b>'+(S.stage==='Needs review'?'Intake team (review)':'Automation')+'</b></div>'+
+ '<h4 style="font-size:.85rem;margin:0 0 .5rem">Timeline</h4><ul class="tl">'+S.timeline.slice().reverse().map(function(e){return'<li><time>'+esc(e.t)+'</time><span>'+esc(e.text)+'</span></li>'}).join('')+'</ul></div>'}
+function renderTeams(){$('teamsList').innerHTML=S.teams.slice().reverse().map(function(c){var a='';
+ if(!c.closed){if(c.kind==='review')a='<div class="acts"><button class="sbtn ok" data-act="approve" data-id="'+c.id+'">Approve &amp; enroll</button><button class="sbtn no" data-act="decline" data-id="'+c.id+'">Decline with referral</button></div>';
+  else if(c.kind==='chat')a='<div class="acts"><input id="tr-'+c.id+'" placeholder="Reply to participant as staff…" value="Hi '+esc(S.person?S.person.first:'there')+', this is Dana from the program team. Happy to help, what can I do for you?"><button class="sbtn" data-act="reply" data-id="'+c.id+'">Send reply</button></div>';
+  else if(c.kind==='stall')a='<div class="acts"><button class="sbtn" data-act="called" data-id="'+c.id+'">Mark as contacted</button></div>'}
+ return'<div class="tcard'+(c.closed?' closed':'')+'"><h5>'+esc(c.title)+'</h5><p class="meta">#program-intake · '+esc(c.t)+(c.closed?' · ✓ '+esc(c.closed):'')+'</p>'+c.body+a+'</div>'}).join('');$('teamsEmpty').style.display=S.teams.length?'none':'block';badges()}
+function teams(kind,title,body){var c={id:'c'+(S.teams.length+1),kind:kind,title:title,body:body,t:dayLabel()+hhmm(now()),closed:null};S.teams.push(c);log('Teams','t-teams','Adaptive card posted to #program-intake',title);renderTeams();return c}
+$('teamsList').addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var c=S.teams.filter(function(x){return x.id===b.dataset.id})[0];if(!c||c.closed)return;
+ if(b.dataset.act==='approve'){c.closed='Approved by Dana (Intake)';log('Teams','t-teams','Staff approved the application','Dana · Intake team');timeline('Approved by staff (Dana) after review');enroll();renderTeams()}
+ else if(b.dataset.act==='decline'){c.closed='Declined by Dana (Intake)';log('Teams','t-teams','Staff declined with referral');decline('Our team reviewed your application. This program serves residents of central Ohio, so we can’t enroll you this time.');renderTeams()}
+ else if(b.dataset.act==='reply'){var v=$('tr-'+c.id).value.trim();if(!v)return;c.closed='Replied by Dana';log('Teams','t-teams','Staff replied from Teams','Delivered to '+S.chatChannel);addMsg('staff',v,'Dana · Program team');timeline('Staff replied to participant ('+S.chatChannel+')');S.handoffOpen=null;renderTeams();show('v','v','chat')}
+ else if(b.dataset.act==='called'){c.closed='Contacted by Dana';log('Crm','t-crm','Task closed: personal check-in done');timeline('Staff check-in call logged');renderTeams()}});
+
+/* ---------- apply ---------- */
+var PRESETS={
+ ok:{first:'Maya',last:'Robinson',email:'maya.robinson@example.com',phone:'(614) 555-0147',dob:'1991-04-18',zip:'43206',prog:'ai',emp:'Looking for work',goal:'Learn to use AI tools to write cover letters and get ready for office jobs.',sms:true,consent:true},
+ review:{first:'Luis',last:'Ortega',email:'luis.ortega@example.com',phone:'(513) 555-0182',dob:'1985-09-02',zip:'45202',prog:'ai',emp:'Employed part time',goal:'Use AI at my current job to save time on reports.',sms:true,consent:true},
+ no:{first:'Jordan',last:'Lee',email:'jordan.lee@example.com',phone:'',dob:'2010-06-30',zip:'43215',prog:'ai',emp:'Student',goal:'I want to learn about AI.',sms:false,consent:true}};
+document.querySelectorAll('.preset').forEach(function(b){b.addEventListener('click',function(){var p=PRESETS[b.dataset.p];['first','last','email','phone','dob','zip','prog','goal'].forEach(function(k){$('f-'+k).value=p[k]});$('f-emp').value=p.emp;$('f-sms').checked=p.sms;$('f-consent').checked=p.consent;$('formErr').textContent=''})});
+function ageOf(dob){var d=new Date(dob+'T00:00'),t=new Date();var a=t.getFullYear()-d.getFullYear();if(t.getMonth()<d.getMonth()||(t.getMonth()===d.getMonth()&&t.getDate()<d.getDate()))a--;return a}
+$('appForm').addEventListener('submit',function(e){e.preventDefault();
+ var f={first:$('f-first').value.trim(),last:$('f-last').value.trim(),email:$('f-email').value.trim().toLowerCase(),phone:$('f-phone').value.trim(),dob:$('f-dob').value,zip:$('f-zip').value.trim(),prog:$('f-prog').value,emp:$('f-emp').value,goal:$('f-goal').value.trim(),sms:$('f-sms').checked};
+ var err='';if(!f.first||!f.last)err='Please enter your name.';else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email))err='Please enter a valid email.';else if(!f.dob||isNaN(new Date(f.dob)))err='Please enter your date of birth.';else if(!/^\d{5}$/.test(f.zip))err='Please enter a 5-digit ZIP code.';else if(!$('f-consent').checked)err='Please confirm the consent box.';
+ $('formErr').textContent=err;if(err)return;
+ if(S.person){resetAll(true)}
+ f.age=ageOf(f.dob);S.person=f;
+ log('Zoho Forms','t-forms','Application submitted',PROGRAMS[f.prog]);
+ log('n8n','t-n8n','Webhook received, fields validated','email normalised, phone formatted');
+ log('Zoho CRM','t-crm','Search contact by email','no match → create new contact');
+ var reasons=[],outcome='enroll';
+ if(f.age<18){outcome='no';reasons.push('Applicant is '+f.age+'; programs are for adults 18+')}
+ else if(!OHIO_ZIP.test(f.zip)){outcome='no';reasons.push('ZIP '+f.zip+' is outside Ohio')}
+ else if(!SERVICE_ZIP.test(f.zip)){outcome='review';reasons.push('ZIP '+f.zip+' is in Ohio but outside the central Ohio service area')}
+ if(outcome!=='no'&&f.prog==='mbe'&&f.emp.indexOf('business')<0){outcome='review';reasons.push('MBE support needs an existing business; applicant did not report one')}
+ if(outcome==='enroll'&&f.prog!=='ai'){outcome='review';reasons.push(PROGRAMS[f.prog]+' is not automated yet in this demo (milestone 1 covers AI Literacy for Work)')}
+ log('n8n','t-n8n','Eligibility rules checked',outcome==='enroll'?'all rules passed':reasons.join('; '));
+ S.stage=outcome==='enroll'?'Enrolled':outcome==='review'?'Needs review':'Not eligible';
+ timeline('Contact created from Zoho Forms application ('+PROGRAMS[f.prog]+')');
+ timeline('Eligibility: '+(outcome==='enroll'?'passed (18+, central Ohio ZIP)':reasons.join('; ')));
+ if(outcome==='enroll')enroll();
+ else if(outcome==='review'){S.stage='Needs review';renderCRM();
+  teams('review','Application needs review: '+f.first+' '+f.last,'<p><b>Program:</b> '+esc(PROGRAMS[f.prog])+' · <b>ZIP:</b> '+esc(f.zip)+' · <b>Age:</b> '+f.age+'</p><p><b>Why flagged:</b> '+esc(reasons.join('; '))+'</p><p><b>Goal:</b> “'+esc(f.goal||'—')+'”</p>');
+  log('Zoho CRM','t-crm','Task created for Intake team','due today, linked to Teams card');
+  send('Email',f.email,'We received your application','Hi '+f.first+', thanks for applying to '+PROGRAMS[f.prog]+'. A member of our team is reviewing a detail and will get back to you within 1 business day. You can ask our assistant about your status any time.');
+  $('applyResult').innerHTML='<div class="result wait"><h4>Thanks, '+esc(f.first)+'! Your application is with our team.</h4><p>One detail needs a quick human check, so a staff member will confirm within 1 business day. We’ve emailed you a copy.</p><p style="color:var(--muted);font-size:.8rem;margin-top:.5rem">Demo: open <b>Teams handoffs</b> on the right and approve or decline as staff.</p></div>';
+  show('s','s','teams')}
+ else decline(reasons.join('; '));
+ $('appForm').querySelectorAll('input,select,textarea,button').forEach(function(x){x.disabled=true});
+});
+function decline(reason){var f=S.person;S.stage='Not eligible';
+ timeline('Marked not eligible. Referral resources sent.');log('Zoho CRM','t-crm','Stage set to Not eligible','kept for reporting; no staff task');
+ send('Email',f.email,'About your application','Hi '+f.first+', thank you for your interest. '+(reason.indexOf('18+')>=0?'Our programs are for adults 18 and over, so we can’t enroll you right now. You’re welcome to apply again after your 18th birthday.':reason)+'\n\nHere are free resources you may find useful: Ohio Means Jobs, your local library’s digital skills classes, and the Columbus Metropolitan Library career center.');
+ log('Email','t-msg','Decline email with referrals sent');
+ $('applyResult').innerHTML='<div class="result no"><h4>Thank you for applying, '+esc(f.first)+'.</h4><p>We’re not able to enroll you in this program right now'+(reason.indexOf('18+')>=0?' because our programs are for adults 18 and over':'')+'. We’ve emailed you some free resources that may help.</p><p style="color:var(--muted);font-size:.8rem;margin-top:.5rem">Demo: handled with no staff time. See <b>Messages sent</b> and the CRM record.</p></div>';
+ renderCRM();renderLearn();renderCert()}
+function enroll(){var f=S.person;S.stage='Enrolled';S.cohort='Self-paced · Jan 2026';S.enrollId='ENR-'+(10400+Math.floor(Math.random()*500));
+ log('Zoho CRM','t-crm','Enrollment record created',S.enrollId+' · stage Enrolled');
+ log('TrainerCentral','t-lms','Learner enrolled in course','AI Literacy for Work · 3 lessons');
+ send('Email',f.email,'You’re in! Start AI Literacy for Work','Hi '+f.first+', welcome! Your course is ready whenever you are: 3 short lessons, about 30 minutes each, with a certificate at the end.\n\nStart here: learn.example.org/ai-literacy\nQuestions? Reply to this email or chat with our assistant 24/7.');
+ log('Email','t-msg','Welcome email sent','login link + what to expect');
+ if(f.sms){send('SMS',f.phone||'(mobile)','Text message','Hi '+f.first+', you’re enrolled in AI Literacy for Work! Start lesson 1: learn.example.org/ai  Reply HELP for help, STOP to opt out.');log('SMS','t-msg','Welcome text sent','opted in')}
+ S.reminders=[{d:3,label:'Day 3: nudge if no activity',sent:false},{d:7,label:'Day 7: second nudge',sent:false},{d:10,label:'Day 10: alert staff in Teams if still inactive',sent:false}];
+ log('n8n','t-n8n','Reminder schedule set','day 3 nudge, day 7 nudge, day 10 staff alert');
+ timeline('Enrolled ('+S.enrollId+'). Welcome email'+(f.sms?' and text':'')+' sent.');
+ $('applyResult').innerHTML='<div class="result ok"><h4>You’re enrolled, '+esc(f.first)+'! 🎉</h4><p>Check your email for your welcome message. Your lessons are ready now.</p><div class="row" style="margin-top:.6rem"><button class="sbtn" type="button" data-go="learn">Start lesson 1 →</button><button class="sbtn ghost" type="button" data-go="chat">Ask a question</button></div></div>';
+ renderCRM();renderLearn();renderCert()}
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)show('v','v',g.dataset.go)});
+
+/* ---------- learn ---------- */
+var LESSONS=[
+ {t:'What AI is (and isn’t)',min:25,body:'AI tools like chatbots predict useful text from patterns in lots of examples. They are great at drafting, summarizing and explaining, but they can sound confident and still be wrong.',pts:['AI predicts likely answers; it doesn’t “know” facts','Always check names, numbers and dates','You stay responsible for what you send'],q:'An AI chatbot gives you a statistic for your report. What should you do?',o:['Use it, AI is always accurate','Check it against a trusted source first','Remove all numbers from the report'],a:1},
+ {t:'Writing good prompts',min:30,body:'Clear prompts get better results. Say who the answer is for, what you need, the format, and give an example when you can.',pts:['Role + task + format + example','Ask for a draft, then refine it','Paste the details the AI needs'],q:'Which prompt will most likely get a useful cover letter?',o:['“Write a cover letter.”','“Write a 200-word cover letter for an office assistant job at a clinic. I have 3 years of retail experience and I’m good with scheduling.”','“Make me sound smart.”'],a:1},
+ {t:'Using AI safely at work',min:30,body:'Never paste private information into public AI tools. Follow your employer’s policy and be open when AI helped you.',pts:['No passwords, SSNs, health or client data','Follow your workplace AI policy','Check for bias and fairness'],q:'Your manager asks you to summarize customer complaints. What is safe?',o:['Paste the full emails with names and phone numbers','Remove personal details first, or use the company-approved tool','Post them on social media for ideas'],a:1}];
+var openL=0;
+function renderLearn(){var b=$('learnBody');
+ if(!S.enrollId){b.innerHTML='<div class="locked">🔒 Lessons unlock after you’re enrolled.<br><span style="font-size:.82rem">'+(S.stage==='Needs review'?'Your application is being reviewed by staff.':S.stage==='Not eligible'?'This application was not eligible.':'Submit an application in step 1 first.')+'</span></div>';return}
+ var done=S.progress.filter(Boolean).length;
+ var h='<p class="hint" style="margin-bottom:.2rem">'+done+' of 3 lessons complete</p><div class="prog"><i style="width:'+(done/3*100)+'%"></i></div><div class="lessons">';
+ LESSONS.forEach(function(L,i){var unlocked=i===0||S.progress[i-1],isDone=S.progress[i];
+  h+='<div class="lesson'+(openL===i&&unlocked?' open':'')+'"><button class="lesson-h" type="button" data-l="'+i+'"'+(unlocked?'':' disabled')+'><span>Lesson '+(i+1)+': '+esc(L.t)+'</span><span class="st'+(isDone?' d':unlocked?'':' l')+'">'+(isDone?'✓ Done':unlocked?L.min+' min':'Locked')+'</span></button><div class="lesson-b">'+
+  '<div class="vid"><b>▶</b><span>Short video lesson ('+L.min+' min) replaces the live Zoom session. Learners can pause, rewatch and turn on captions.</span></div><p>'+esc(L.body)+'</p><ul>'+L.pts.map(function(p){return'<li>'+esc(p)+'</li>'}).join('')+'</ul>'+
+  (isDone?'<p style="color:#166534;font-weight:600">✓ Knowledge check passed</p>':'<div class="quiz"><p>Knowledge check: '+esc(L.q)+'</p>'+L.o.map(function(o,j){return'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+esc(o)+'</label>'}).join('')+'<div class="row" style="margin-top:.5rem"><button class="sbtn" type="button" data-check="'+i+'">Check answer</button></div><div class="qfb" id="qfb'+i+'"></div></div>')+
+  '</div></div>'});
+ h+='</div>';
+ var allDone=done===3;
+ h+='<h4 style="font-size:.85rem;margin:1.2rem 0 .2rem">Automatic reminders</h4><div class="sched">'+S.reminders.map(function(r){return'<div class="'+(r.sent?'sent':'')+'">'+(r.sent?'✓':'⏱')+' '+esc(r.label)+'<em>'+(allDone?'cancelled, course complete':r.sent?r.sent:'scheduled')+'</em></div>'}).join('')+'</div>';
+ if(!allDone&&S.reminders.some(function(r){return!r.sent}))h+='<div class="row"><button class="sbtn ghost" type="button" id="skip">⏩ Skip ahead with no activity</button><span style="font-size:.78rem;color:var(--muted)">Click up to 3 times to see each nudge and the staff alert fire.</span></div>';
+ b.innerHTML=h}
+$('learnBody').addEventListener('click',function(e){var h=e.target.closest('[data-l]');if(h){var i=+h.dataset.l;openL=openL===i?-1:i;renderLearn();if(openL===i&&!S.progress[i]&&!S['started'+i]){S['started'+i]=1;log('TrainerCentral','t-lms','Lesson '+(i+1)+' started');if(S.stage==='Enrolled'){S.stage='In progress';timeline('Started lesson 1');renderCRM()}}return}
+ var c=e.target.closest('[data-check]');if(c){var i=+c.dataset.check,sel=document.querySelector('input[name="q'+i+'"]:checked'),fb=$('qfb'+i);
+  if(!sel){fb.innerHTML='<span style="color:#b45309">Pick an answer first.</span>';return}
+  if(+sel.value!==LESSONS[i].a){fb.innerHTML='<span style="color:#b91c1c">Not quite. Have another look at the key points above and try again.</span>';log('TrainerCentral','t-lms','Lesson '+(i+1)+' quiz attempt','incorrect, retry allowed');return}
+  S.progress[i]=true;var done=S.progress.filter(Boolean).length;
+  log('TrainerCentral','t-lms','Lesson '+(i+1)+' completed','knowledge check passed');
+  log('Zoho CRM','t-crm','Progress synced',done+'/3 lessons ('+Math.round(done/3*100)+'%)');
+  timeline('Completed lesson '+(i+1)+': '+LESSONS[i].t);
+  if(done===3)complete();else{openL=i+1;S.stage='In progress'}
+  renderLearn();renderCRM();return}
+ if(e.target.id==='skip')skipDays()});
+function skipDays(){if(!S.enrollId)return;var f=S.person;
+ var due=S.reminders.filter(function(r){return!r.sent})[0];
+ if(!due)return;S.dayOffset=due.d;due.sent='Sent day '+due.d;
+ log('n8n','t-n8n','Daily progress check','no course activity for '+due.d+' days');
+ if(due.d===3){send(f.sms?'SMS':'Email',f.sms?f.phone:f.email,f.sms?'Text message':'Pick up where you left off','Hi '+f.first+', your AI Literacy course is waiting. Lesson '+(S.progress.indexOf(false)+1)+' takes about 25 minutes: learn.example.org/ai');log(f.sms?'SMS':'Email','t-msg','Reminder 1 sent','3 days inactive');timeline('Reminder 1 sent (3 days inactive)')}
+ else if(due.d===7){send('Email',f.email,'Need a hand with your course?','Hi '+f.first+', just checking in. If something is getting in the way, reply to this email or chat with our assistant and we’ll help. You’re '+S.progress.filter(Boolean).length+' of 3 lessons in.');log('Email','t-msg','Reminder 2 sent','7 days inactive');timeline('Reminder 2 sent (7 days inactive)')}
+ else{teams('stall','Participant may need help: '+f.first+' '+f.last,'<p>No course activity for 10 days after two reminders. '+S.progress.filter(Boolean).length+' of 3 lessons done.</p><p><b>Suggested:</b> a quick personal call or text. Phone: '+esc(f.phone||'not provided')+'</p>');log('Zoho CRM','t-crm','Task created: personal check-in','assigned to Program team');timeline('Flagged at-risk; staff check-in task created');show('s','s','teams')}
+ renderLearn();renderCRM()}
+
+/* ---------- certificate ---------- */
+function complete(){var f=S.person;S.stage='Completed';S.certId='AIL-2026-'+String(Math.floor(1000+Math.random()*9000));
+ log('n8n','t-n8n','Course completion detected','all 3 lessons passed');
+ log('n8n','t-n8n','Certificate generated',S.certId);
+ log('OneDrive','t-drive','Certificate saved','/Programs/AI Literacy/Certificates/'+S.certId+'.pdf');
+ log('Zoho CRM','t-crm','Stage → Completed','certificate ID and link saved');
+ send('Email',f.email,'Congratulations, '+f.first+'! Your certificate is ready','You completed AI Literacy for Work. Your certificate ('+S.certId+') is attached and can be verified at verify.example.org/'+S.certId+'.\n\nNext step: you may also qualify for Workforce Readiness. Reply YES and we’ll send the application.');
+ if(f.sms){send('SMS',f.phone,'Text message','Congrats '+f.first+'! You finished AI Literacy for Work. Your certificate is in your email.');log('SMS','t-msg','Completion text sent')}
+ timeline('Completed program. Certificate '+S.certId+' issued and emailed.');
+ renderCert();setTimeout(function(){show('v','v','cert')},700)}
+function renderCert(){var b=$('certBody');
+ document.querySelectorAll('.tab[data-v]').forEach(function(t){var v=t.dataset.v;t.classList.toggle('done',(v==='apply'&&!!S.enrollId)||(v==='learn'&&S.stage==='Completed')||(v==='cert'&&!!S.certId)||(v==='chat'&&S.chat.some(function(m){return m.who==='me'})))});
+ if(!S.certId){b.innerHTML='<div class="locked">🎓 Your certificate appears here when you pass all three lessons.</div>';return}
+ b.innerHTML='<p class="hint">Issued automatically, emailed, saved to OneDrive and linked on your CRM record.</p><div class="cert-wrap"><canvas id="certCv" width="1400" height="990" aria-label="Certificate of completion"></canvas></div><div class="row"><button class="sbtn" type="button" id="dlCert">Download certificate (PNG)</button><span style="font-size:.8rem;color:var(--muted)">ID '+esc(S.certId)+'</span></div>';
+ drawCert();$('dlCert').onclick=function(){var a=document.createElement('a');a.download='certificate-'+S.certId+'.png';a.href=$('certCv').toDataURL('image/png');a.click();log('Portal','t-lms','Participant downloaded certificate')}}
+function drawCert(){var c=$('certCv'),x=c.getContext('2d'),W=c.width,H=c.height,f=S.person;
+ x.fillStyle='#fffdf8';x.fillRect(0,0,W,H);
+ x.strokeStyle='#1d4ed8';x.lineWidth=14;x.strokeRect(34,34,W-68,H-68);x.strokeStyle='#c9a227';x.lineWidth=3;x.strokeRect(62,62,W-124,H-124);
+ x.textAlign='center';x.fillStyle='#1d4ed8';x.font='700 30px "Plus Jakarta Sans",Inter,sans-serif';x.fillText('BRIGHTWAY COMMUNITY LEARNING',W/2,170);
+ x.fillStyle='#0f1b2d';x.font='800 70px "Plus Jakarta Sans",Inter,sans-serif';x.fillText('Certificate of Completion',W/2,270);
+ x.fillStyle='#5a6a7f';x.font='400 30px Inter,sans-serif';x.fillText('This certifies that',W/2,350);
+ x.fillStyle='#0f1b2d';x.font='italic 700 76px Georgia,serif';x.fillText(f.first+' '+f.last,W/2,455);
+ x.strokeStyle='#c9a227';x.lineWidth=2;x.beginPath();x.moveTo(W/2-330,485);x.lineTo(W/2+330,485);x.stroke();
+ x.fillStyle='#5a6a7f';x.font='400 30px Inter,sans-serif';x.fillText('has successfully completed the self-paced program',W/2,550);
+ x.fillStyle='#1d4ed8';x.font='700 46px "Plus Jakarta Sans",Inter,sans-serif';x.fillText('AI Literacy for Work',W/2,620);
+ x.fillStyle='#5a6a7f';x.font='400 24px Inter,sans-serif';x.fillText('3 lessons · knowledge checks passed · approx. 1.5 hours',W/2,665);
+ var d=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+ x.font='600 26px Inter,sans-serif';x.fillStyle='#0f1b2d';x.fillText(d,360,820);x.fillText('Program Director',W-360,820);
+ x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(210,780);x.lineTo(510,780);x.moveTo(W-510,780);x.lineTo(W-210,780);x.stroke();
+ x.font='italic 400 40px Georgia,serif';x.fillText('A. Morgan',W-360,765);
+ x.fillStyle='#94a3b8';x.font='400 20px Inter,sans-serif';x.fillText('Date',360,850);x.fillText('Signature',W-360,850);
+ x.beginPath();x.arc(W/2,800,62,0,Math.PI*2);x.fillStyle='#1d4ed8';x.fill();x.beginPath();x.arc(W/2,800,50,0,Math.PI*2);x.strokeStyle='#c9a227';x.lineWidth=3;x.stroke();
+ x.fillStyle='#fff';x.font='800 22px "Plus Jakarta Sans",sans-serif';x.fillText('VERIFIED',W/2,808);
+ x.fillStyle='#5a6a7f';x.font='400 19px Inter,sans-serif';x.fillText('Certificate ID '+S.certId+' · verify at verify.example.org/'+S.certId+' · Demo certificate',W/2,915)}
+
+/* ---------- assistant ---------- */
+var KB=[
+ {k:/\b(cost|price|fee|free|pay|money)\b/,a:'All of our programs are free for participants. There are no fees for lessons, materials or the certificate.'},
+ {k:/\b(how long|hours|duration|time commit|minutes|weeks)\b/,a:'AI Literacy for Work is 3 short lessons, about 25–30 minutes each (around 1.5 hours in total). It’s self-paced, so you can do it in one evening or over a few weeks.'},
+ {k:/\b(eligib|qualif|who can|requirement|how old|age\b)/,a:'You can join if you are 18 or older and live in central Ohio. Some programs have extra checks; for example, MBE Certification Support is for people who already run a business.'},
+ {k:/\b(certif|proof|credential)/,a:'Yes. When you pass the knowledge check in all three lessons, your certificate is created right away, emailed to you, and can be checked online with its certificate ID.'},
+ {k:/\b(zoom|live|class time|schedule|when.*class)\b/,a:'There are no fixed class times anymore. Lessons are short videos you can watch any time, on your phone or computer. If you’d like to talk to someone, I can connect you with our team.'},
+ {k:/\b(program|programs|offer|courses|what do you)\b/,a:'We offer four free programs for adults: AI Literacy for Work, Workforce Readiness, MBE Certification Support and Entrepreneurship Basics. AI Literacy for Work is fully self-paced and you can apply online in about 2 minutes.'},
+ {k:/\b(apply|sign ?up|regist|enrol|join)/,a:'You can apply online in about 2 minutes (step 1 on this page). You’ll hear back right away in most cases.'},
+ {k:/\b(computer|laptop|phone|device|internet|wifi)\b/,a:'You just need a phone, tablet or computer with internet. If you don’t have reliable access, I can connect you with our team; we can point you to free device and Wi-Fi programs.'},
+ {k:/\b(password|log ?in|access|link)\b/,a:'Your login link is in your welcome email. If you can’t find it, check spam, or I can resend it to the email you applied with.'},
+ {k:/\b(job|employ|resume|interview)/,a:'We don’t place people in jobs directly, but our Workforce Readiness program covers resumes, interviews and job search. Many people take it after AI Literacy for Work.'}];
+var HANDOFF=/\b(human|person|someone|staff|agent|representative|real person|call me|speak to|talk to)\b/;
+var SENSITIVE=/\b(complain|complaint|discriminat|disabilit|accommodat|accessib|deaf|blind|lawyer|legal|evict|homeless|abuse|unsafe|suicid|hurt myself|crisis|emergency)/;
+var STATUS=/\b(status|my application|did i get|accepted|approved|where am i|progress)\b/;
+function addMsg(who,text,label){S.chat.push({who:who,text:text,label:label});var c=$('chat');var d=document.createElement('div');d.className='msg '+who;d.innerHTML=(label?'<small>'+esc(label)+'</small>':'')+esc(text);c.appendChild(d);c.scrollTop=c.scrollHeight;renderCert()}
+function botSay(text,label){var c=$('chat'),t=document.createElement('div');t.className='msg bot';t.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';c.appendChild(t);c.scrollTop=c.scrollHeight;setTimeout(function(){t.remove();addMsg('bot',text,label||'Assistant')},650)}
+function handoff(q,why){if(S.handoffOpen){botSay('I’ve already let our team know. Someone will reply here shortly.');return}
+ var who=S.person?S.person.first+' '+S.person.last:'Website visitor';
+ var recent=S.chat.filter(function(m){return m.who!=='sys'}).slice(-4).map(function(m){return(m.who==='me'?'Participant: ':'Assistant: ')+m.text}).join('<br>');
+ var c=teams('chat','Assistant handoff: '+who+' ('+S.chatChannel+')','<p><b>Reason:</b> '+esc(why)+'</p><p><b>Last message:</b> “'+esc(q)+'”</p><p class="meta">'+(S.person?'CRM: '+esc(S.stage)+' · '+esc(S.person.email):'Not matched to a CRM contact')+'</p><details><summary style="cursor:pointer;font-size:.78rem;color:var(--muted)">Conversation so far</summary><p style="font-size:.78rem">'+esc(recent).replace(/&lt;br&gt;/g,'<br>')+'</p></details>');
+ S.handoffOpen=c.id;
+ log('AI assistant','t-ai','Handoff triggered',why);
+ if(S.person){timeline('Assistant handed conversation to staff: '+why);log('Zoho Desk','t-crm','Ticket created and linked to contact',S.chatChannel)}
+ botSay('I’m connecting you with a member of our team now. They can see our conversation, so you won’t need to repeat yourself. Typical reply time is under 15 minutes on weekdays (9am–5pm).');
+ addMsg('sys','Demo: answer as staff in “Teams handoffs” on the right →')}
+function answer(q){var s=q.toLowerCase();
+ log('AI assistant','t-ai','Question received via '+S.chatChannel,'“'+q.slice(0,60)+(q.length>60?'…':'')+'”');
+ if(SENSITIVE.test(s)){handoff(q,'Sensitive topic: sent to staff, not answered by AI');return}
+ if(HANDOFF.test(s)){handoff(q,'Participant asked for a person');return}
+ if(STATUS.test(s)){
+  if(!S.person){botSay('I couldn’t find an application yet. If you applied with a different email, tell me which one. Otherwise you can apply in step 1; it takes about 2 minutes.');log('Zoho CRM','t-crm','Status lookup: no match');return}
+  log('Zoho CRM','t-crm','Status lookup by verified email',S.person.email+' → '+S.stage);
+  var done=S.progress.filter(Boolean).length,m={
+   'Enrolled':'You’re enrolled in '+PROGRAMS[S.person.prog]+' ('+S.enrollId+'). You haven’t started yet. Lesson 1 takes about 25 minutes.',
+   'In progress':'You’re '+done+' of 3 lessons into '+PROGRAMS[S.person.prog]+'. Nice work! Lesson '+(done+1)+' is next.',
+   'Completed':'You’ve completed the program. Your certificate '+S.certId+' was emailed to '+S.person.email+'.',
+   'Needs review':'Your application is with our intake team for a quick check. You’ll hear back within 1 business day.',
+   'Not eligible':'Your application wasn’t eligible for this program. We emailed you some free resources. Would you like me to connect you with our team?',
+   'Declined':'Our team reviewed your application and emailed you with next steps.'}[S.stage];
+  botSay('I found your record ('+S.person.email+'). '+m);return}
+ var hit=KB.filter(function(e){return e.k.test(s)})[0];
+ if(hit){log('AI assistant','t-ai','Answered from knowledge base','confident match');botSay(hit.a);return}
+ if(/^(hi|hello|hey|good (morning|afternoon|evening)|thanks|thank you)\b/.test(s)){botSay(/thank/.test(s)?'You’re welcome! Anything else I can help with?':'Hi! I can answer questions about our programs, check your application status, or connect you with our team.');return}
+ handoff(q,'Assistant not confident: question not covered by the knowledge base')}
+var SUGG=['Is it free?','How long does it take?','Who can apply?','What’s my status?','Do I get a certificate?','I need a disability accommodation','Can I talk to a person?'];
+function renderSugg(){$('sugg').innerHTML=SUGG.map(function(q){return'<button type="button">'+esc(q)+'</button>'}).join('')}
+$('sugg').addEventListener('click',function(e){var b=e.target.closest('button');if(b){ask(b.textContent)}});
+$('chatForm').addEventListener('submit',function(e){e.preventDefault();var v=$('chatIn').value.trim();if(!v)return;$('chatIn').value='';ask(v)});
+function ask(q){addMsg('me',q);answer(q)}
+document.querySelectorAll('.chan button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.chan button').forEach(function(x){x.classList.toggle('on',x===b)});S.chatChannel=b.dataset.c;addMsg('sys','Switched to '+S.chatChannel+'. Same assistant, same knowledge base and handoff rules.')})});
+
+/* ---------- reset ---------- */
+function resetAll(keepForm){S=fresh();clockMin=0;openL=0;
+ if(!keepForm){$('appForm').reset();$('formErr').textContent=''}
+ $('appForm').querySelectorAll('input,select,textarea,button').forEach(function(x){x.disabled=false});
+ $('applyResult').innerHTML='';$('chat').innerHTML='';
+ addMsg('bot','Hi! I’m the program assistant, available 24/7. Ask me about our programs, check your application status, or ask for a person any time.','Assistant');
+ renderLog();renderOut();renderTeams();renderCRM();renderLearn();renderCert();renderSugg();badges()}
+$('reset').addEventListener('click',function(){resetAll(false);show('v','v','apply');show('s','s','crm')});
+resetAll(false);
+})();
+</script>
+</body>
+</html>
