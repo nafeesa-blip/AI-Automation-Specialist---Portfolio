@@ -62,3 +62,7 @@ Every project has its own page, so you can send a client the link to just that p
 Each page has a **Copy page link** button. All pages share one stylesheet: `assets/style.css`.
 
 Example photos on the data annotation page and the destination photos on the step-by-step build page and the vehicle and floor-liner photos on the Meta ad creatives page come from Wikimedia Commons (credits are listed at the bottom of each page).
+
+| Kredit4You AI marketing manager agent (portfolio concept) | `projects/kredit4you-ai-marketing-agent.html` |
+
+Kredit4You concept tool logos: Simple Icons v13.21.0, https://github.com/simple-icons/simple-icons/tree/13.21.0/icons. Brand marks belong to their respective owners.

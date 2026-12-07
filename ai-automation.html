@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-</head>
+<style>.agent-board{padding:28px;background:#edf8f0;border:1px solid #b9ddc3;border-radius:20px;color:#153e2a}.agent-board h2{font-size:1.6rem}.agent-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.agent-step{padding:18px;background:white;border:1px solid #cbe2d1;border-radius:14px}.agent-step img,.tool-logo img{width:28px;height:28px;object-fit:contain}.agent-step b{display:block;margin:8px 0}.agent-gate{padding:16px;margin:18px 0;background:#153e2a;color:white;border-radius:12px}.tool-logos{display:flex;flex-wrap:wrap;gap:12px}.tool-logo{display:flex;align-items:center;gap:8px;padding:10px 14px;background:white;border:1px solid #cbe2d1;border-radius:10px}@media(max-width:650px){.agent-steps{grid-template-columns:1fr}}</style></head>
 <body>
 <div id="bar"></div>
 <nav id="nav"><a href="index.html" style="text-decoration:none"><b>Nafeesa A.</b></a><div><a class="l" href="index.html#services">Services</a><a class="l" href="ai-automation.html" aria-current="page">AI automation</a><a class="l" href="data-annotation.html">Data annotation</a><a class="l" href="ecommerce-listings.html">E-commerce listings</a><a class="l" href="seo.html">SEO</a><a class="cta" href="index.html#contact">Let’s talk</a></div></nav>
@@ -26,12 +26,13 @@
     <div class="fact"><span>Workflow tools</span><b>n8n, Make, Zapier, Apps Script</b></div>
     <div class="fact"><span>AI models</span><b>OpenAI, Claude, Gemini</b></div>
     <div class="fact"><span>Integrations</span><b>HubSpot, Salesforce, Slack, Gmail, Sheets, REST APIs</b></div>
-    <div class="fact"><span>Case studies</span><b>23 projects below</b></div>
+    <div class="fact"><span>Case studies</span><b>24 projects below</b></div>
   </div>
 </header>
 <main>
 <section id="projects">
   <span class="kicker">Case studies</span><h2>Selected projects</h2><p class="lead">Real workflows, clear thinking, useful outcomes. Click any project to see the full details.</p>
+<article class="proj" id="kredit4you"><div class="shot"><div class="agent-board"><span class="kicker">Kredit4You / AI marketing agent</span><h2>From content idea to booked consultation</h2><div class="agent-steps"><div class="agent-step"><img src="images/tool-logos/claude.svg" alt="claude logo"><b>01 / Plan</b><p>Monthly themes, weekly calendar and educational copy in the approved brand voice.</p></div><div class="agent-step"><img src="images/tool-logos/canva.svg" alt="canva logo"><b>02 / Create</b><p>Green branded graphics, promotional flyers, carousel briefs and short-form video scripts.</p></div><div class="agent-step"><img src="images/tool-logos/instagram.svg" alt="instagram logo"><b>03 / Publish</b><p>Owner-approved Facebook and Instagram content, with a TikTok-ready video handoff.</p></div><div class="agent-step"><img src="images/tool-logos/hubspot.svg" alt="hubspot logo"><b>04 / Capture</b><p>Capture inquiries and approved lead-form submissions; record source, consent and status.</p></div><div class="agent-step"><img src="images/tool-logos/gmail.svg" alt="gmail logo"><b>05 / Follow up</b><p>Personalized follow-up drafts and consultation links; stop on reply, booking or opt-out.</p></div><div class="agent-step"><img src="images/tool-logos/googlesheets.svg" alt="googlesheets logo"><b>06 / Report</b><p>Track reach, engagement, lead sources, booked consultations and monthly recommendations.</p></div></div><div class="agent-gate">Owner approval required: marketing claims, final content, ad budgets and campaign launches.</div><small>Portfolio concept with sample workflows. No client relationship or live performance results are claimed.</small></div></div><div><h3>AI marketing manager agent for Kredit4You</h3><div class="role">AI Automation Specialist | Social Content, Lead Generation &amp; CRM</div><p>A portfolio concept for an AI agent that coordinates monthly strategy, branded social content, lead follow-up and consultation booking for a credit repair business, with owner review before publishing or paid advertising.</p><p>n8n coordinates strategy and content drafts, Canva brand templates, Facebook and Instagram publishing, HubSpot lead tracking, Gmail follow-up, Calendly consultations and monthly reporting. Includes short-form video planning and a separate approval gate for ad budgets.</p><h4>Built with</h4><div class="chips"><span>n8n</span><span>Claude</span><span>Canva</span><span>Facebook</span><span>Instagram</span><span>HubSpot</span><span>Gmail</span><span>Calendly</span><span>Google Sheets</span></div><a class="project-open" href="projects/kredit4you-ai-marketing-agent.html">View the AI agent workflow</a></div></article>
   <article class="proj">
     <div class="shot">
       <div class="stack">
@@ -399,8 +400,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(
 document.querySelectorAll('[data-toggle]').forEach(function(b){b.onclick=function(){var a=document.getElementById(b.dataset.toggle);var off=a.classList.toggle('off');b.textContent=off?'Show labels':'Hide labels'}});
 </script>
 <script>
-var PG=["projects/multi-agent-ai-content-ad-studio.html", "projects/ai-meta-ad-creatives-automotive.html", "projects/reading-comprehension-dataset-generation.html", "projects/ai-marketing-automation-system.html", "projects/ai-video-scheduling-system.html", "projects/hiring-trigger-lead-system.html", "projects/shopify-rag-support-chatbot.html", "projects/multi-agent-rfp-response-assistant.html", "projects/mobile-app-data-extraction-pipeline.html", "projects/illinois-hoa-nonprofit-officer-dataset.html", "projects/county-records-lead-pipeline.html", "projects/contractor-license-scraper.html", "projects/ai-lead-intelligence-crm-automation.html", "projects/ai-recruiter-outreach-agent.html", "projects/business-research-strategic-analysis.html", "projects/ai-spot-the-difference-dataset.html", "projects/windows-invoice-generator.html", "projects/payroll-automation-freee-hr.html", "projects/crm-lead-scoring-follow-up.html", "projects/webinar-lead-automation.html"];
-document.querySelectorAll('#projects .proj').forEach(function(c,i){c.addEventListener('click',function(e){if(e.target.closest('a'))return;location.href=PG[i]})});
+document.querySelectorAll('#projects .proj').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var link=c.querySelector('a.project-open');if(link)location.href=link.href})});
 </script>
 </body>
 </html>
