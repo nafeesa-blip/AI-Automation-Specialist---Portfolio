@@ -26,7 +26,7 @@
     <div class="fact"><span>Workflow tools</span><b>n8n, Make, Zapier, Apps Script</b></div>
     <div class="fact"><span>AI models</span><b>OpenAI, Claude, Gemini</b></div>
     <div class="fact"><span>Integrations</span><b>HubSpot, Salesforce, Slack, Gmail, Sheets, REST APIs</b></div>
-    <div class="fact"><span>Case studies</span><b>23 projects below</b></div>
+    <div class="fact"><span>Case studies</span><b>24 projects below</b></div>
   </div>
 </header>
 <main>
@@ -51,6 +51,22 @@
   <article class="proj rev">
     <div class="shot">
       <div class="stack">
+        <button type="button" aria-label="Open the English and Arabic WhatsApp conversations" data-zoom><img src="images/clinic-whatsapp-conversations.png" alt="WhatsApp conversations with a demo clinic in English and Arabic: a price question, free slots, a booking confirmation, the Google Calendar event, a 24-hour reminder template and a medical question passed to staff" loading="lazy"></button>
+        <button type="button" aria-label="Open the clinic WhatsApp assistant architecture" data-zoom><img src="images/clinic-whatsapp-architecture.png" alt="Architecture in three stages: WhatsApp webhook, clinic settings and intent detection; answers from the sheet, Google Calendar booking and safety guardrails; reminders, human handover, logging and failure alerts" loading="lazy"></button>
+      </div>
+      <small>English and Arabic conversations and the architecture. Open the project for the settings sheet and logs.</small>
+    </div>
+    <div>
+      <h3>WhatsApp AI booking assistant for private clinics: English &amp; Arabic, calendar booking &amp; reminders</h3>
+      <div class="role">AI Automation Specialist | n8n, WhatsApp Business API &amp; Claude</div>
+      <p>A reusable n8n system on the official WhatsApp Business API that replies to patients in seconds, 24/7, in English and Arabic. It answers prices, services, hours and location from each clinic’s settings sheet, books into Google Calendar, sends 24-hour and 2-hour reminders, hands the chat to staff when unsure, logs everything in Google Sheets, alerts the owner on any failure and never gives medical advice. A new clinic is a new sheet, not new workflows.</p>
+      <h4>Built with</h4>
+      <div class="chips"><span>n8n</span><span>WhatsApp Cloud API</span><span>Claude API</span><span>Google Calendar</span><span>Google Sheets</span></div><a class="project-open" href="projects/whatsapp-ai-booking-assistant-clinics.html">View project</a>
+    </div>
+  </article>
+  <article class="proj">
+    <div class="shot">
+      <div class="stack">
         <button type="button" aria-label="Open the 17-agent studio architecture" data-zoom><img src="images/agent-studio-architecture.png" alt="Architecture of the 17-agent studio: orchestrator, Vapi and Retell voice agents, research agents with a Playwright browser agent, script, voice, video, edit and QA agents, an owner approval gate and a publisher agent" loading="lazy"></button>
         <button type="button" aria-label="Open the agent run console" data-zoom><img src="images/agent-studio-run-console.png" alt="Slack channel with each agent posting its handoff and links, next to a run console showing the status, timeline and output of all 17 agents" loading="lazy"></button>
       </div>
@@ -64,7 +80,7 @@
       <div class="chips"><span>LangGraph</span><span>Anthropic Claude</span><span>Vapi</span><span>Retell AI</span><span>Playwright</span><span>ElevenLabs</span><span>Remotion</span><span>Supabase</span></div><a class="project-open" href="projects/multi-agent-ai-content-ad-studio.html">View project</a>
     </div>
   </article>
-  <article class="proj">
+  <article class="proj rev">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the salt season ad" data-zoom><img src="images/meta-ads-creative-salt-season.jpg" alt="Finished Meta ad: a red pickup truck in falling snow with the headline Salt season starts now. Is your carpet ready? and an inset of a rubber floor liner" loading="lazy"></button>
@@ -80,8 +96,8 @@
       <div class="chips"><span>Creative Strategy</span><span>Anthropic Claude</span><span>Meta Ad Library</span><span>AI Image &amp; Video</span><span>Ad Scripting</span><span>FFmpeg</span></div><a class="project-open" href="projects/ai-meta-ad-creatives-automotive.html">View project</a>
     </div>
   </article>
-  <article class="proj rev"><div class="shot"><div class="stack"><button type="button" aria-label="Open the pipeline diagram" data-zoom><img src="images/rc-dataset-pipeline.svg" alt="Pipeline diagram: raw articles, prompt design, vLLM inference with gpt-oss-20b, JSON repair, validation with a retry queue, cleaning and enrichment, and 1.5 million Q&amp;A pairs exported as JSON and CSV" loading="lazy"></button><button type="button" aria-label="Open the dataset sample" data-zoom><img src="images/rc-dataset-sample.png" alt="Spreadsheet sample of the generated dataset with ID, source text, language, source URL, type, processing date, question, options, answer and analysis columns" loading="lazy"></button></div><small>Pipeline overview and a sample of the generated dataset.</small></div><div><h3>Large-scale reading comprehension dataset generation (1.5M Q&amp;A)</h3><div class="role">AI Engineer | LLM Data Pipeline Developer</div><p>A high-throughput synthetic data pipeline that turns raw English articles into structured reading comprehension questions. Each article produces 7 multiple-choice questions across four skill categories, for a final dataset of 1.5 million Q&amp;A pairs ready for LLM training and evaluation. The pipeline repairs malformed JSON, validates every question, retries failures automatically and tags each record with rich metadata.</p><h4>Built with</h4><div class="chips"><span>Python</span><span>vLLM</span><span>gpt-oss-20b</span><span>PyTorch (CUDA)</span><span>Pandas</span><span>Prompt engineering</span></div><a class="project-open" href="projects/reading-comprehension-dataset-generation.html">View project</a></div></article>
-  <article class="proj">
+  <article class="proj"><div class="shot"><div class="stack"><button type="button" aria-label="Open the pipeline diagram" data-zoom><img src="images/rc-dataset-pipeline.svg" alt="Pipeline diagram: raw articles, prompt design, vLLM inference with gpt-oss-20b, JSON repair, validation with a retry queue, cleaning and enrichment, and 1.5 million Q&amp;A pairs exported as JSON and CSV" loading="lazy"></button><button type="button" aria-label="Open the dataset sample" data-zoom><img src="images/rc-dataset-sample.png" alt="Spreadsheet sample of the generated dataset with ID, source text, language, source URL, type, processing date, question, options, answer and analysis columns" loading="lazy"></button></div><small>Pipeline overview and a sample of the generated dataset.</small></div><div><h3>Large-scale reading comprehension dataset generation (1.5M Q&amp;A)</h3><div class="role">AI Engineer | LLM Data Pipeline Developer</div><p>A high-throughput synthetic data pipeline that turns raw English articles into structured reading comprehension questions. Each article produces 7 multiple-choice questions across four skill categories, for a final dataset of 1.5 million Q&amp;A pairs ready for LLM training and evaluation. The pipeline repairs malformed JSON, validates every question, retries failures automatically and tags each record with rich metadata.</p><h4>Built with</h4><div class="chips"><span>Python</span><span>vLLM</span><span>gpt-oss-20b</span><span>PyTorch (CUDA)</span><span>Pandas</span><span>Prompt engineering</span></div><a class="project-open" href="projects/reading-comprehension-dataset-generation.html">View project</a></div></article>
+  <article class="proj rev">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the marketing automation system diagram" data-zoom><img src="images/marketing-automation-architecture.png" alt="Four-stage marketing system: supplier promotion intake, English and Spanish content with branded visuals, a human approval gate, then scheduling, Mailchimp and weekly reporting" loading="lazy"></button>
@@ -97,7 +113,7 @@
       <div class="chips"><span>n8n</span><span>OpenAI API</span><span>Airtable</span><span>Mailchimp</span><span>Social Media Automation</span></div><a class="project-open" href="projects/ai-marketing-automation-system.html">View project</a>
     </div>
   </article>
-  <article class="proj rev">
+  <article class="proj">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the video scheduling system architecture" data-zoom><img src="images/video-scheduling-architecture.png" alt="Three-stage video scheduling system: intake from a shared Google Drive folder with transcription, AI copy in the brand voice with a voice check and human approval, then scheduling and publishing to LinkedIn, YouTube, Facebook and Instagram with a weekly report" loading="lazy"></button>
@@ -113,7 +129,7 @@
       <div class="chips"><span>n8n</span><span>Anthropic Claude</span><span>Airtable</span><span>YouTube Data API</span><span>Meta Graph API</span><span>Social Media Automation</span></div><a class="project-open" href="projects/ai-video-scheduling-system.html">View project</a>
     </div>
   </article>
-  <article class="proj">
+  <article class="proj rev">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the hiring-trigger lead system architecture" data-zoom><img src="images/hiring-trigger-architecture.png" alt="Three-stage hiring-trigger lead system: collect sales job posts from LinkedIn Jobs, Indeed, Google Jobs and agency career pages; qualify them with an AI role match, agency check, freshness check and score; then find the founder, verify the email, deduplicate and push to Instantly" loading="lazy"></button>
@@ -129,7 +145,7 @@
       <div class="chips"><span>n8n</span><span>Anthropic Claude</span><span>Apify</span><span>Apollo</span><span>ZeroBounce</span><span>Instantly API</span><span>Lead Generation</span></div><a class="project-open" href="projects/hiring-trigger-lead-system.html">View project</a>
     </div>
   </article>
-  <article class="proj rev">
+  <article class="proj">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the chatbot architecture diagram" data-zoom><img src="images/rag-chatbot-architecture.png" alt="RAG chatbot architecture: knowledge ingestion into Qdrant, a LangGraph agent that routes questions to Shopify order tools, product tools or knowledge search, grounded answers, and a confidence check with human handoff" loading="lazy"></button>
@@ -145,7 +161,7 @@
       <div class="chips"><span>Python</span><span>LangGraph</span><span>OpenAI API</span><span>Qdrant</span><span>Shopify API</span><span>FastAPI</span></div><a class="project-open" href="projects/shopify-rag-support-chatbot.html">View project</a>
     </div>
   </article>
-  <article class="proj">
+  <article class="proj rev">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the multi-agent RFP assistant architecture" data-zoom><img src="images/rfp-agents-architecture.png" alt="Architecture: company documents parsed with Gemini and indexed with LlamaIndex in Supabase pgvector, a LangGraph multi-agent workflow with planner, research, writer and reviewer agents, a model router across OpenAI, Claude and Gemini, and human review, n8n export, Langfuse tracing and deployment" loading="lazy"></button>
@@ -161,7 +177,7 @@
       <div class="chips"><span>Python</span><span>LlamaIndex</span><span>LangGraph</span><span>OpenAI · Claude · Gemini</span><span>Supabase pgvector</span><span>n8n</span></div><a class="project-open" href="projects/multi-agent-rfp-response-assistant.html">View project</a>
     </div>
   </article>
-  <article class="proj rev">
+  <article class="proj">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the mobile app data extraction architecture" data-zoom><img src="images/mobile-app-extraction-architecture.png" alt="Architecture: one-time discovery on an Android emulator with mitmproxy, Frida and jadx, a scheduled Python extraction with request signing, API crawling, an Appium fallback and validation, then PostgreSQL storage, Google Sheets delivery and app update monitoring" loading="lazy"></button>
@@ -177,7 +193,7 @@
       <div class="chips"><span>Python</span><span>mitmproxy</span><span>Frida</span><span>jadx</span><span>Appium</span><span>Android emulator</span><span>PostgreSQL</span></div><a class="project-open" href="projects/mobile-app-data-extraction-pipeline.html">View project</a>
     </div>
   </article>
-  <article class="proj">
+  <article class="proj rev">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the Illinois condo and HOA dataset architecture" data-zoom><img src="images/il-hoa-architecture.png" alt="Three-stage pipeline: OpenCorporates keyword queries with a non-profit filter, a by-file-number check on the Illinois Secretary of State site with CAPTCHA solving and filing PDF download, then OCR, AI officer extraction, validation and Excel delivery" loading="lazy"></button>
@@ -193,7 +209,7 @@
       <div class="chips"><span>Python</span><span>OpenCorporates API</span><span>Playwright</span><span>2Captcha</span><span>Tesseract OCR</span><span>Claude API</span><span>Pandas</span></div><a class="project-open" href="projects/illinois-hoa-nonprofit-officer-dataset.html">View project</a>
     </div>
   </article>
-  <article class="proj rev">
+  <article class="proj">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the county records lead pipeline architecture" data-zoom><img src="images/county-records-architecture.png" alt="Three-stage pipeline: daily searches on five county clerk sites, OCR and AI extraction of each recorded document with a parcel match on the property appraiser site, then deduplication, lead scoring and delivery to Google Sheets and a CRM" loading="lazy"></button>
@@ -209,7 +225,7 @@
       <div class="chips"><span>Python</span><span>Playwright</span><span>Tesseract OCR</span><span>OpenAI API</span><span>PostgreSQL</span><span>Google Sheets API</span></div><a class="project-open" href="projects/county-records-lead-pipeline.html">View project</a>
     </div>
   </article>
-  <article class="proj">
+  <article class="proj rev">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the contractor license scraper architecture" data-zoom><img src="images/contractor-license-architecture.png" alt="Three-stage pipeline: building a complete list of license numbers, fetching and parsing each public license detail page with a change log, then website lookup, AI classification, sales signals and delivery to Google Sheets and HubSpot" loading="lazy"></button>
@@ -225,7 +241,7 @@
       <div class="chips"><span>Python</span><span>httpx / asyncio</span><span>PostgreSQL</span><span>Claude API</span><span>HubSpot API</span><span>Web Scraping</span></div><a class="project-open" href="projects/contractor-license-scraper.html">View project</a>
     </div>
   </article>
-  <article class="proj rev">
+  <article class="proj">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the Excel-to-GIS asset map architecture" data-zoom><img src="images/gis-asset-map-arch.png" alt="Three-stage pipeline: team Excel registers watched for changes, AI column mapping and validation, then geocoding and publishing to ArcGIS feature layers with a sync log, and finally a web map app, plain-English map questions, a dashboard and Excel export" loading="lazy"></button>
@@ -241,7 +257,7 @@
       <div class="chips"><span>ArcGIS Online</span><span>ArcGIS API for Python</span><span>ArcGIS Maps SDK for JS</span><span>Python</span><span>Claude API</span><span>n8n</span></div><a class="project-open" href="projects/excel-gis-infrastructure-asset-map.html">View project</a>
     </div>
   </article>
-  <article class="proj">
+  <article class="proj rev">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the retail margin reporting architecture" data-zoom><img src="images/retail-gp-arch.png" alt="Three-stage pipeline: POS sales, three supplier invoice readers and product matching; landed cost, a GP baseline per store and weekly orders, all tested; then a monthly GP report, invoice checks and an owner dashboard" loading="lazy"></button>
@@ -257,7 +273,7 @@
       <div class="chips"><span>Python</span><span>pandas</span><span>pytest</span><span>Hypothesis</span><span>Streamlit</span><span>GitHub Actions</span></div><a class="project-open" href="projects/retail-margin-reporting-liquor-stores.html">View project</a>
     </div>
   </article>
-  <article class="proj rev">
+  <article class="proj">
     <div class="shot">
       <button type="button" aria-label="Open the AI lead research and CRM enrichment workflow image in high resolution" data-zoom><img src="images/ai-lead-research-crm-enrichment.png" alt="AI lead research and CRM enrichment n8n workflow: daily schedule, AI search query generation, Apollo company search, Hunter email verification, AI enrichment and qualification, duplicate checks, data cleaning, HubSpot, Google Sheets, personalized Gmail outreach and nurture routing" loading="lazy" decoding="async" fetchpriority="high"></button>
       <small>Click the diagram to view it in high resolution.</small>
@@ -270,7 +286,7 @@
       <div class="chips"><span>n8n</span><span>AI Automation</span><span>API Integration</span><span>HubSpot</span><span>Lead Generation</span></div><a class="project-open" href="projects/ai-lead-intelligence-crm-automation.html">View project</a>
     </div>
   </article>
-  <article class="proj">
+  <article class="proj rev">
     <div class="shot">
       <button type="button" aria-label="Open the recruiter outreach agent graphic full size" data-zoom><img src="images/recruiter-outreach-agent.gif" alt="Animated diagram of the recruiter outreach loop around an n8n hub: contacts, personalize, approve in Slack, send with Gmail, track replies, report" loading="lazy"></button>
       <small>Click the animation to view it full size.</small>
@@ -293,7 +309,7 @@
       <div class="chips"><span>n8n</span><span>AI Agent Development</span><span>OpenAI API</span><span>Email Automation</span><span>API Integration</span></div><a class="project-open" href="projects/ai-recruiter-outreach-agent.html">View project</a>
     </div>
   </article>
-  <article class="proj rev">
+  <article class="proj">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the executive dashboard page full size" data-zoom><img src="images/research-dashboard.png" alt="Executive summary dashboard tab with KPI scores, financial snapshot, distribution, technology, competitive and risk summaries" loading="lazy"></button>
@@ -309,7 +325,7 @@
       <div class="chips"><span>Market Research</span><span>Business Analysis</span><span>Competitive Analysis</span><span>Strategic Planning</span><span>Financial Analysis</span></div><a class="project-open" href="projects/business-research-strategic-analysis.html">View project</a>
     </div>
   </article>
-  <article class="proj">
+  <article class="proj rev">
     <div class="shot">
       <div class="stack">
         <button type="button" aria-label="Open the spot the difference image pairs full size" data-zoom><img src="images/spot-difference-pairs.png" alt="Two generated spot the difference image pairs, a kids' treehouse scene and a forest treehouse scene, with the differences circled in red" loading="lazy"></button>
@@ -325,7 +341,7 @@
       <div class="chips"><span>Python</span><span>Artificial Intelligence</span><span>Generative AI</span><span>Data Processing</span><span>Prompt Engineering</span></div><a class="project-open" href="projects/ai-spot-the-difference-dataset.html">View project</a>
     </div>
   </article>
-  <article class="proj rev">
+  <article class="proj">
     <div class="shot">
       <button type="button" aria-label="Open the invoice generator workflow diagram full size" data-zoom><img src="images/invoice-generator-workflow.png" alt="Four-step workflow: enter invoice details, run a Python script, generate a PDF, then save or print the invoice" loading="lazy"></button>
       <small>Planned workflow of the application. Click the diagram to view it full size.</small>
@@ -338,7 +354,7 @@
       <div class="chips"><span>Python</span><span>PDF</span><span>Data Extraction</span><span>File Management</span></div><a class="project-open" href="projects/windows-invoice-generator.html">View project</a>
     </div>
   </article>
-  <article class="proj">
+  <article class="proj rev">
     <div class="shot">
       <button type="button" aria-label="Open the payroll automation screenshot full size" data-zoom><img src="images/payroll-automation.png" alt="Google Sheets payroll sheet with a Payroll Automation menu, the Apps Script code editor, and a Send Payroll Data to freee HR dialog showing processing steps and a success status" loading="lazy"></button>
       <small>Google Sheets menu, Apps Script code and the send dialog. Click the image to view it full size.</small>
@@ -360,7 +376,7 @@
       <div class="chips"><span>Google Apps Script</span><span>REST API</span><span>Google Sheets</span><span>API Integration</span></div><a class="project-open" href="projects/payroll-automation-freee-hr.html">View project</a>
     </div>
   </article>
-  <article class="proj rev">
+  <article class="proj">
     <div class="shot">
       <button type="button" aria-label="Open the CRM automation workflow diagram full size" data-zoom><img src="images/crm-lead-scoring-workflow.png" alt="n8n workflow in two parts: lead capture, HubSpot sync and AI scoring with hot lead alerts, then an automated follow-up email sequence that stops when the lead replies" loading="lazy"></button>
       <small>The n8n workflow. Click the diagram to view it full size.</small>
@@ -373,7 +389,7 @@
       <div class="chips"><span>n8n</span><span>CRM Automation</span><span>OpenAI API</span><span>Lead Generation</span></div><a class="project-open" href="projects/crm-lead-scoring-follow-up.html">View project</a>
     </div>
   </article>
-  <article class="proj">
+  <article class="proj rev">
     <div class="shot">
       <button type="button" aria-label="Open the webinar lead automation diagram full size" data-zoom><img src="images/webinar-lead-automation.png" alt="Two n8n workflows: lead capture and round-robin advisor assignment with duplicate review, and an hourly reminder scheduler that sends 24 hour and 1 hour reminders" loading="lazy"></button>
       <small>The two n8n workflows. Click the diagram to view it full size.</small>
