@@ -51,6 +51,7 @@ Every project has its own page, so you can send a client the link to just that p
 | Retail margin reporting for liquor stores (GP baselines, monthly GP report, pytest, invoice readers) | `projects/retail-margin-reporting-liquor-stores.html` |
 | **Live demo:** nonprofit intake, 24/7 AI assistant & self-paced lessons (Zoho CRM, n8n, Teams handoff, certificates) | `projects/nonprofit-intake-learning-automation-live-demo.html` |
 | WhatsApp AI booking assistant for private clinics (n8n, WhatsApp Cloud API, Claude, Google Calendar booking, reminders, English & Arabic) | `projects/whatsapp-ai-booking-assistant-clinics.html` |
+| Make.com AI agents for a Supabase CRM (WhatsApp, Instagram, Messenger, TikTok inbox, instant quotes with GCT, QuickBooks reminders, Draft Mode) | `projects/make-ai-agents-supabase-crm-whatsapp-quickbooks.html` |
 | AI lead intelligence & CRM automation | `projects/ai-lead-intelligence-crm-automation.html` |
 | AI recruiter outreach agent | `projects/ai-recruiter-outreach-agent.html` |
 | Business research & strategic analysis | `projects/business-research-strategic-analysis.html` |
