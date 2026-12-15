@@ -26,12 +26,28 @@
     <div class="fact"><span>Workflow tools</span><b>n8n, Make, Zapier, Apps Script</b></div>
     <div class="fact"><span>AI models</span><b>OpenAI, Claude, Gemini</b></div>
     <div class="fact"><span>Integrations</span><b>HubSpot, Salesforce, Slack, Gmail, Sheets, REST APIs</b></div>
-    <div class="fact"><span>Case studies</span><b>25 projects below</b></div>
+    <div class="fact"><span>Case studies</span><b>26 projects below</b></div>
   </div>
 </header>
 <main>
 <section id="projects">
   <span class="kicker">Case studies</span><h2>Selected projects</h2><p class="lead">Real workflows, clear thinking, useful outcomes. Click any project to see the full details.</p>
+  <article class="proj rev">
+    <div class="shot">
+      <div class="stack">
+        <button type="button" aria-label="Open the transaction categorization screenshot of the live demo" data-zoom><img src="images/accounting-ai-categorization.png" alt="Live demo: transaction categorization with accuracy against an accountant's answer key, escalation of uncertain items, a confidence threshold, a human review queue and an audit trail of rules, memory and model steps" loading="lazy"></button>
+        <button type="button" aria-label="Open the journals and trial balance screenshot" data-zoom><img src="images/accounting-ai-journals-trial-balance.png" alt="Live demo: balanced journal proposals with source references, and a trial balance that is in balance and ties to the bank and card statements" loading="lazy"></button>
+      </div>
+      <small>Clickable live demo: process a café’s month, review, approve, post and ask the financial assistant.</small>
+    </div>
+    <div>
+      <h3>Live demo: AI accounting intelligence for small businesses, from raw statements to a balanced ledger</h3>
+      <div class="role">AI Engineer (accounting) | Python AI services, deterministic accounting logic &amp; LLM structured outputs</div>
+      <p>The accounting AI layer of a bookkeeping platform. It extracts bank, card, POS and receipt documents with traceability, recommends a chart of accounts with evidence, categorizes transactions through rules, client memory, receipt line items and a schema-bound model, reconciles bank, card and Square payouts, and drafts balanced journals that only a person can approve and post. Loans, transfers and owner money can never become revenue, and a financial assistant explains the month from verified figures only.</p>
+      <h4>Built with</h4>
+      <div class="chips"><span>Python</span><span>FastAPI</span><span>Claude API</span><span>Pydantic</span><span>Supabase Postgres</span><span>OCR</span><span>Double-entry accounting</span></div><a class="project-open" href="projects/ai-accounting-intelligence-live-demo.html">Try the live demo</a>
+    </div>
+  </article>
   <article class="proj">
     <div class="shot">
       <div class="stack">
@@ -432,7 +448,7 @@ document.querySelectorAll('[data-toggle]').forEach(function(b){b.onclick=functio
 </script>
 <script>
 var PG=["projects/multi-agent-ai-content-ad-studio.html", "projects/ai-meta-ad-creatives-automotive.html", "projects/reading-comprehension-dataset-generation.html", "projects/ai-marketing-automation-system.html", "projects/ai-video-scheduling-system.html", "projects/hiring-trigger-lead-system.html", "projects/shopify-rag-support-chatbot.html", "projects/multi-agent-rfp-response-assistant.html", "projects/mobile-app-data-extraction-pipeline.html", "projects/illinois-hoa-nonprofit-officer-dataset.html", "projects/county-records-lead-pipeline.html", "projects/contractor-license-scraper.html", "projects/ai-lead-intelligence-crm-automation.html", "projects/ai-recruiter-outreach-agent.html", "projects/business-research-strategic-analysis.html", "projects/ai-spot-the-difference-dataset.html", "projects/windows-invoice-generator.html", "projects/payroll-automation-freee-hr.html", "projects/crm-lead-scoring-follow-up.html", "projects/webinar-lead-automation.html"];
-document.querySelectorAll('#projects .proj').forEach(function(c,i){c.addEventListener('click',function(e){if(e.target.closest('a'))return;location.href=PG[i]})});
+document.querySelectorAll('#projects .proj').forEach(function(c,i){c.addEventListener('click',function(e){if(e.target.closest('a'))return;var l=c.querySelector('a.project-open');location.href=l?l.getAttribute('href'):PG[i]})});
 </script>
 </body>
 </html>

@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live demo: AI accounting intelligence for small businesses (documents, chart of accounts, categorization, reconciliation, journals &amp; a financial assistant) | Nafeesa A. Portfolio</title>
+<meta name="description" content="A working demo of an AI accounting layer for small businesses: document extraction with traceability, an evidence-based chart of accounts, tiered transaction categorization with confidence and human review, bank, card and payment processor reconciliation, balanced journal proposals that need approval, a trial balance, and a financial assistant that only answers from verified ledger data.">
+<meta property="og:title" content="Live demo: AI accounting intelligence for small businesses | Nafeesa A. Portfolio">
+<meta property="og:description" content="Process a café's month of bank, card, POS and receipt documents: extraction, chart of accounts, categorization, reconciliation, balanced journals and a financial assistant, all running in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%232563eb%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ---------- demo shell ---------- */
+.demo-head{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:flex-end;margin-bottom:1.4rem}
+.demo-head h2{margin:0}
+.demo-head p{margin:.4rem 0 0;color:var(--muted);max-width:46rem}
+.live{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .75rem;border-radius:99px;background:#dcfce7;color:#166534;font:700 .75rem Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr) 290px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(15,27,45,.12);min-height:720px}
+.side{background:linear-gradient(180deg,#0b1a33,#0f2342);color:#cbd5e1;display:flex;flex-direction:column;padding:1rem .75rem}
+.brand{display:flex;align-items:center;gap:.55rem;padding:.2rem .4rem 1rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#60a5fa,#2563eb);display:grid;place-items:center;font:800 .85rem 'Plus Jakarta Sans';color:#fff;font-style:normal}
+.brand b{display:block;color:#fff;font:700 .9rem 'Plus Jakarta Sans',sans-serif;line-height:1.2}
+.brand span{font-size:.7rem;color:#8ea3c3}
+.client{margin:.9rem .3rem .6rem;padding:.6rem .7rem;border-radius:10px;background:rgba(255,255,255,.05);font-size:.74rem;line-height:1.45}
+.client b{color:#fff;font-size:.8rem;display:block}
+.snav{display:flex;flex-direction:column;gap:.2rem;margin-top:.4rem}
+.snav button{display:flex;align-items:center;gap:.6rem;width:100%;padding:.6rem .65rem;border:0;border-radius:10px;background:none;color:#b6c4da;font:600 .82rem Inter,sans-serif;text-align:left;cursor:pointer}
+.snav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.snav button.on{background:#2563eb;color:#fff}
+.snav .n{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.1);font-size:.72rem}
+.snav button.done .n{background:#16a34a}
+.snav .bd{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#f59e0b;color:#111;font-size:.68rem;display:none;place-items:center}
+.snav .bd.on{display:inline-grid}
+.meter{margin-top:auto;padding:.75rem;border-radius:12px;background:rgba(255,255,255,.05);font-size:.72rem;line-height:1.5}
+.meter b{color:#fff}
+.meter .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:.35rem 0}
+.meter .bar i{display:block;height:100%;background:#22c55e;width:0;transition:width .6s}
+.main{min-width:0;padding:1.3rem 1.4rem;background:#fbfcfe}
+.view{display:none}.view.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+.vh{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.vh h3{font-size:1.2rem;margin:0}
+.vh p{margin:.25rem 0 0;color:var(--muted);font-size:.86rem;max-width:40rem}
+.sbtn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .95rem;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;font:600 .82rem Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.sbtn:hover{background:var(--accent-d)}
+.sbtn.ghost{background:#fff;color:var(--ink);border-color:var(--line-2)}
+.sbtn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.sbtn.ok{background:#16a34a;border-color:#16a34a}
+.sbtn.sm{padding:.32rem .6rem;font-size:.75rem;border-radius:8px}
+.sbtn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:1rem}
+.card h4{font-size:.95rem;margin:0 0 .6rem;display:flex;align-items:center;gap:.5rem}
+.card h4 small{margin-left:auto;font:500 .74rem Inter;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin-bottom:1rem}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.75rem .85rem}
+.kpi span{display:block;font-size:.72rem;color:var(--muted);line-height:1.3}
+.kpi b{display:block;font:800 1.25rem 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin-top:.15rem}
+.kpi em{font-style:normal;font-size:.72rem;font-weight:600}
+.kpi em.g{color:#16a34a}.kpi em.r{color:#dc2626}.kpi em.a{color:#b45309}
+table.t{width:100%;border-collapse:collapse;font-size:.79rem}
+table.t th{text-align:left;font:600 .7rem Inter;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:.45rem .5rem;border-bottom:1px solid var(--line);background:#f8fafc;white-space:nowrap}
+table.t td{padding:.45rem .5rem;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t td.num,table.t th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.74rem}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+tr.dup td{background:#fef2f2;text-decoration:line-through;color:#991b1b}
+tr.hl td{background:#fffbeb}
+.tag{display:inline-block;padding:.1rem .45rem;border-radius:6px;font:600 .68rem Inter;white-space:nowrap}
+.tag.rule{background:#e0e7ff;color:#3730a3}.tag.mem{background:#dbeafe;color:#1e40af}.tag.rcpt{background:#cffafe;color:#155e75}
+.tag.llm{background:#f3e8ff;color:#6b21a8}.tag.hum{background:#dcfce7;color:#166534}.tag.rev{background:#fef3c7;color:#92400e}
+.tag.x{background:#fee2e2;color:#991b1b}.tag.ok{background:#dcfce7;color:#166534}.tag.dr{background:#f1f5f9;color:#475569}
+.conf{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+.conf i{display:block;width:46px;height:6px;border-radius:9px;background:#e2e8f0;overflow:hidden;position:relative}
+.conf i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--c)}
+.ev{color:var(--muted);font-size:.72rem;line-height:1.4;margin-top:.15rem}
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.doc{display:flex;gap:.65rem;align-items:flex-start;padding:.65rem .7rem;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.78rem;line-height:1.35}
+.doc .ic{flex:none;width:34px;height:40px;border-radius:6px;display:grid;place-items:center;font:700 .6rem Inter;color:#fff}
+.doc b{display:block;font-size:.8rem;word-break:break-all}
+.doc .st{margin-top:.25rem;font-size:.72rem;color:var(--muted)}
+.doc.run{border-color:#93c5fd;box-shadow:0 0 0 3px var(--glow)}
+.doc.okd .st{color:#166534}.doc.warn .st{color:#b45309}.doc.bad .st{color:#b91c1c}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.checks li{display:flex;gap:.6rem;align-items:flex-start;font-size:.82rem;line-height:1.45;padding:.55rem .7rem;border-radius:10px;background:#f8fafc;border:1px solid #eef2f7}
+.checks li i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 .7rem Inter;font-style:normal;margin-top:.05rem}
+.checks li.ok i{background:#16a34a}.checks li.w i{background:#f59e0b}.checks li.b i{background:#dc2626}
+.checks li small{display:block;color:var(--muted);font-size:.74rem}
+.empty{display:grid;place-items:center;text-align:center;min-height:420px;color:var(--muted);font-size:.9rem}
+.empty b{display:block;color:var(--ink);font:700 1.05rem 'Plus Jakarta Sans';margin-bottom:.3rem}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.fld label{display:block;font:600 .72rem Inter;color:#3d4b5f;margin-bottom:.2rem}
+.fld select,.fld input{width:100%;padding:.48rem .55rem;border:1px solid var(--line-2);border-radius:9px;background:#fff;font:400 .82rem Inter;color:var(--ink)}
+.coa-in{width:100%;border:1px solid transparent;border-radius:6px;padding:.15rem .3rem;font:500 .79rem Inter;background:transparent;color:var(--ink)}
+.coa-in:hover,.coa-in:focus{border-color:var(--line-2);background:#fff;outline:none}
+.grp td{background:#f1f5f9!important;font:700 .7rem Inter;letter-spacing:.05em;text-transform:uppercase;color:#475569}
+.rq{border:1px solid #fde68a;background:#fffdf5;border-radius:12px;padding:.8rem .9rem;margin-bottom:.6rem}
+.rq-top{display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline;font-size:.84rem}
+.rq-top b{font-size:.86rem}
+.rq-top .num{margin-left:auto;font:700 .9rem 'Plus Jakarta Sans'}
+.rq p{margin:.35rem 0 .55rem;font-size:.78rem;color:#57534e;line-height:1.45}
+.rq-act{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.rq-act select{padding:.38rem .5rem;border:1px solid var(--line-2);border-radius:8px;font:500 .78rem Inter;max-width:260px}
+.rq-act label{font-size:.74rem;color:#57534e;display:flex;gap:.3rem;align-items:center}
+.rq .err{margin-top:.45rem;font-size:.76rem;color:#b91c1c;font-weight:600}
+.thr{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:#3d4b5f;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.55rem .8rem;margin-bottom:1rem;flex-wrap:wrap}
+.thr input{accent-color:var(--accent);width:160px}
+.thr b{font-variant-numeric:tabular-nums}
+.je{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.6rem;overflow:hidden}
+.je-h{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.55rem .75rem;background:#f8fafc;border-bottom:1px solid var(--line);font-size:.8rem}
+.je-h b{font:700 .82rem 'JetBrains Mono',monospace}
+.je-h .sp{margin-left:auto;display:flex;gap:.35rem;align-items:center}
+.je table{width:100%;border-collapse:collapse;font-size:.78rem}
+.je td{padding:.32rem .75rem;border-bottom:1px solid #f1f5f9}
+.je td.num{text-align:right;font-variant-numeric:tabular-nums;width:110px}
+.je tr.cr td:first-child{padding-left:2rem}
+.je .src{padding:.4rem .75rem;font-size:.72rem;color:var(--muted);background:#fcfdff}
+.je .flag{padding:.4rem .75rem;font-size:.74rem;color:#92400e;background:#fffbeb;border-top:1px solid #fde68a}
+.jtools{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:.8rem}
+.jtools .seg{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden}
+.jtools .seg button{border:0;background:#fff;padding:.4rem .7rem;font:600 .75rem Inter;color:var(--muted);cursor:pointer}
+.jtools .seg button.on{background:var(--ink);color:#fff}
+.note-b{padding:.6rem .8rem;border-radius:10px;font-size:.78rem;line-height:1.5;margin-bottom:.8rem}
+.note-b.i{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a}
+.note-b.w{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.note-b.b{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.note-b.g{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.chat{height:330px;overflow-y:auto;padding:.8rem;border:1px solid var(--line);border-radius:14px;background:#f8fafc;display:flex;flex-direction:column;gap:.55rem}
+.msg{max-width:92%;padding:.6rem .8rem;border-radius:14px;font-size:.82rem;line-height:1.55}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--accent);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg .cite{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.45rem}
+.msg .cite span{font:600 .66rem 'JetBrains Mono',monospace;padding:.1rem .4rem;border-radius:5px;background:#eef3fd;color:#1e40af}
+.msg .lim{margin-top:.4rem;font-size:.74rem;color:#92400e}
+.qchips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0}
+.qchips button{padding:.3rem .65rem;border:1px solid #c7d7f5;border-radius:99px;background:var(--soft);color:var(--accent-d);font:500 .75rem Inter;cursor:pointer}
+.chat-in{display:flex;gap:.5rem}
+.chat-in input{flex:1;min-width:0;padding:.55rem .7rem;border:1px solid var(--line-2);border-radius:10px;font:400 .85rem Inter}
+.ready{display:grid;gap:.35rem}
+.ready div{display:flex;gap:.5rem;align-items:center;font-size:.79rem}
+.ready i{flex:none;width:16px;height:16px;border-radius:50%;font-style:normal;display:grid;place-items:center;color:#fff;font-size:.6rem;font-weight:700}
+.ready .y i{background:#16a34a}.ready .n i{background:#f59e0b}
+.ring{display:flex;align-items:center;gap:.9rem;margin-bottom:.7rem}
+.ring svg{flex:none}
+.ring b{font:800 1.4rem 'Plus Jakarta Sans'}
+.log{border-left:1px solid var(--line);background:#fff;display:flex;flex-direction:column;min-width:0}
+.log-h{padding:.85rem 1rem;border-bottom:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.log-h b{display:block;color:var(--ink);font:700 .9rem 'Plus Jakarta Sans'}
+.log-stats{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.log-stats div{background:#f8fafc;border-radius:9px;padding:.4rem .55rem;font-size:.68rem;color:var(--muted);line-height:1.3}
+.log-stats b{display:block;font:700 .9rem 'Plus Jakarta Sans';color:var(--ink)}
+.log-list{flex:1;overflow-y:auto;padding:.6rem .8rem;max-height:600px;display:flex;flex-direction:column;gap:.4rem}
+.le{font-size:.72rem;line-height:1.4;padding:.45rem .55rem;border-radius:8px;background:#f8fafc;border-left:3px solid #cbd5e1}
+.le .who{font:700 .66rem Inter;text-transform:uppercase;letter-spacing:.05em}
+.le .tm{float:right;color:#94a3b8;font-family:'JetBrains Mono',monospace;font-size:.64rem}
+.le.System{border-color:#94a3b8}.le.System .who{color:#475569}
+.le.Rules{border-color:#6366f1}.le.Rules .who{color:#4338ca}
+.le.Memory{border-color:#3b82f6}.le.Memory .who{color:#1d4ed8}
+.le.LLM{border-color:#a855f7}.le.LLM .who{color:#7e22ce}
+.le.Validator{border-color:#f59e0b}.le.Validator .who{color:#b45309}
+.le.Human{border-color:#16a34a}.le.Human .who{color:#15803d}
+.le.Blocked{border-color:#dc2626;background:#fef2f2}.le.Blocked .who{color:#b91c1c}
+.le .meta{display:block;color:#94a3b8;font-family:'JetBrains Mono',monospace;font-size:.62rem;margin-top:.15rem}
+.pipe{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:1rem}
+.pipe span{font:600 .72rem Inter;padding:.3rem .6rem;border-radius:99px;background:#f1f5f9;color:#64748b}
+.pipe span.on{background:#2563eb;color:#fff}.pipe span.dn{background:#dcfce7;color:#166534}
+.pipe em{color:#cbd5e1;font-style:normal}
+.arch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin:1rem 0 1.4rem}
+.arch div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem;font-size:.8rem;line-height:1.45;position:relative}
+.arch div b{display:block;font:700 .86rem 'Plus Jakarta Sans';margin-bottom:.25rem}
+.arch div span{display:inline-block;font:700 .64rem Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+.cost td,.cost th{font-size:.82rem}
+.cs-main{min-width:0}
+.tbg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:start}
+.tbg .tw{max-height:360px;overflow-y:auto}
+.tbg .tw thead th{position:sticky;top:0}
+@media (max-width:800px){.tbg{grid-template-columns:1fr}}
+@media (max-width:1180px){.app{grid-template-columns:200px minmax(0,1fr)}.log{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.log-list{max-height:260px}.arch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:800px){.app{grid-template-columns:1fr}.side{padding:.7rem}.snav{flex-direction:row;overflow-x:auto}.snav button{flex:none}.meter,.client{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.docs,.two{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.main{padding:1rem}.arch{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><a href="../index.html" style="text-decoration:none"><b>Nafeesa A.</b></a><div><a class="l" href="../index.html#services">Services</a><a class="l" href="../ai-automation.html" aria-current="page">AI automation</a><a class="l" href="../data-annotation.html">Data annotation</a><a class="l" href="../ecommerce-listings.html">E-commerce listings</a><a class="l" href="../seo.html">SEO</a><a class="cta" href="../index.html#contact">Let’s talk</a></div></nav>
+<header class="page-hero">
+  <div class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="../ai-automation.html">AI automation</a><span>/</span><span>AI accounting intelligence (live demo)</span></div>
+  <span class="kicker">Live demo · Accounting AI</span>
+  <h1>AI accounting intelligence for small businesses: from raw statements to a balanced, reviewable ledger</h1>
+  <span class="role">AI Engineer (accounting) | Python AI services, deterministic accounting logic, LLM structured outputs &amp; evaluation</span>
+  <p class="sub">The accounting AI layer of a bookkeeping platform for small and medium businesses. It reads a month of bank, credit card, POS and receipt documents, proposes a chart of accounts with evidence, categorizes every transaction with a confidence score, reconciles bank, card and payment processor activity, and drafts balanced journal entries that a person must approve. A financial assistant then explains the month using only verified ledger figures. Try it below on a café’s November books.</p>
+  <div class="hero-row"><a class="btn" href="#demo">Try the live demo ↓</a><a class="btn ghost" href="#how">How it works</a><button class="btn ghost copy-link" type="button" data-copy>Copy page link</button></div>
+  <div class="facts"><div class="fact"><span>Scope</span><b>Documents → chart of accounts → categorization → reconciliation → journals → insights</b></div><div class="fact"><span>Stack (production)</span><b>Python (FastAPI) AI service · NestJS · Next.js · Supabase Postgres, Storage &amp; Queues · Claude</b></div><div class="fact"><span>Rule that never bends</span><b>AI drafts; only an approved person posts</b></div><div class="fact"><span>Status</span><b>Interactive demo, runs in your browser</b></div></div>
+</header>
+<main>
+<section class="tight white" id="demo">
+  <div class="demo-head">
+    <div><span class="live">Live demo</span><h2 style="margin-top:.7rem">Close a café’s month in six steps</h2><p>Click <b>Process documents</b>, then walk through the steps on the left. Every number is calculated in the page from the sample documents, every decision is written to the audit trail on the right, and nothing reaches the ledger until you approve it. Try lowering the confidence threshold, or classifying the owner’s e-transfer as revenue, to see the safeguards work.</p></div>
+    <button class="sbtn ghost" type="button" id="reset">↺ Reset demo</button>
+  </div>
+
+  <div class="app" id="app">
+    <aside class="side">
+      <div class="brand"><i>AI</i><div><b>Ledger Intelligence</b><span>Accounting AI workspace</span></div></div>
+      <div class="client"><b>Northside Grind Café Ltd.</b>Ontario corporation · HST registrant<br>1 location · Period: November 2026</div>
+      <div class="snav" id="snav">
+        <button class="on" data-v="docs"><span class="n">1</span>Documents</button>
+        <button data-v="coa"><span class="n">2</span>Chart of accounts</button>
+        <button data-v="cat"><span class="n">3</span>Categorize<span class="bd" id="bd-cat">0</span></button>
+        <button data-v="rec"><span class="n">4</span>Reconcile<span class="bd" id="bd-rec">0</span></button>
+        <button data-v="je"><span class="n">5</span>Journals &amp; TB<span class="bd" id="bd-je">0</span></button>
+        <button data-v="ai"><span class="n">6</span>Financial assistant</button>
+      </div>
+      <div class="meter" id="meter"><b>AI processing cost</b><div id="m-cost">$0.0000 · 0 model calls</div><div class="bar"><i id="m-bar"></i></div><span id="m-share">Rules &amp; memory: 0% of transactions</span></div>
+    </aside>
+
+    <div class="main">
+      <!-- 1 documents -->
+      <div class="view on" id="v-docs">
+        <div class="vh"><div><h3>1 · Document intake &amp; extraction</h3><p>Twelve files for November: statements, POS and delivery payouts, receipts (one scanned twice, one barely legible), a loan schedule, an accounting export and last year’s financial statements.</p></div><button class="sbtn" id="btn-process">▶ Process documents</button></div>
+        <div class="pipe" id="pipe"><span>Parse</span><em>→</em><span>Normalize</span><em>→</em><span>Validate</span><em>→</em><span>De-duplicate</span><em>→</em><span>Trace</span></div>
+        <div class="docs" id="docs"></div>
+        <div id="docs-out"></div>
+      </div>
+      <!-- 2 coa -->
+      <div class="view" id="v-coa"></div>
+      <!-- 3 categorize -->
+      <div class="view" id="v-cat"></div>
+      <!-- 4 reconcile -->
+      <div class="view" id="v-rec"></div>
+      <!-- 5 journals -->
+      <div class="view" id="v-je"></div>
+      <!-- 6 assistant -->
+      <div class="view" id="v-ai"></div>
+    </div>
+
+    <aside class="log">
+      <div class="log-h"><b>Pipeline &amp; audit trail</b>Every step, model call, validation and approval, with versions.</div>
+      <div class="log-stats"><div><b id="s-auto">0</b>auto-accepted</div><div><b id="s-rev">0</b>in human review</div><div><b id="s-bal">–</b>journals balanced</div><div><b id="s-post">0</b>posted by a person</div></div>
+      <div class="log-list" id="log"></div>
+    </aside>
+  </div>
+  <p class="note" style="margin-top:1rem">Sample business, people and figures are fictional. In this browser demo the extraction and model responses for the sample files are pre-recorded so it runs without servers; all accounting maths, matching, validation, journals and the trial balance are calculated live in the page.</p>
+</section>
+
+<section id="how">
+  <div class="cs-grid">
+    <div class="cs-main">
+      <h2>The challenge</h2>
+      <p>A bookkeeping platform for small businesses wants an AI layer that does the work of a careful bookkeeper: read whatever the owner uploads, set up the right accounts, categorize transactions, reconcile, catch errors and explain the numbers. The catch is accuracy. A model that is right 90% of the time and confident 100% of the time is worse than useless in accounting: a loan booked as revenue overstates profit and tax, a transfer counted twice inflates expenses, and a single unbalanced entry breaks the trial balance. The brief therefore set hard acceptance targets: at least 95% categorization accuracy, 90% alignment with the expected chart of accounts, no loans or transfers as revenue, balanced outputs, traceable figures, escalation of uncertain items and no posting without approval.</p>
+      <h2>The approach: accounting logic first, AI where it earns its place</h2>
+      <p>Most of a month’s transactions do not need a language model at all. Transfers, card payments, processor deposits, loan payments and recurring suppliers can be identified with exact, testable rules and with the client’s own approved history. The model is only asked about what is left, in small batches, with a strict JSON schema, and its answer is checked by code before it is accepted. Anything below the confidence threshold, and anything touching equity, loans or owner money, goes to a person. All money is calculated in integer cents by code, never by the model.</p>
+      <div class="arch">
+        <div><span>Layer 1</span><b>Extract &amp; validate</b>OCR and parsers turn files into rows with a pointer to file, page and row. Opening + activity must equal closing, or the file is flagged.</div>
+        <div><span>Layer 2</span><b>Deterministic rules</b>Transfers matched across accounts, processor settlements, loan schedules, bank fees, capitalization threshold, sales tax codes.</div>
+        <div><span>Layer 3</span><b>Client memory</b>Previously approved decisions per vendor, plus receipt line items. Free, fast and specific to this client.</div>
+        <div><span>Layer 4</span><b>LLM, schema-bound</b>Only the remainder goes to the model, batched, with industry context. Output must parse, use an approved account and carry a reason.</div>
+        <div><span>Layer 5</span><b>Verify &amp; review</b>Balance and policy validators, confidence threshold, human review queue, approval before posting, full audit trail.</div>
+      </div>
+      <h2>What the system covers</h2>
+      <ol class="flow">
+        <li><b>Intelligent document processing</b>Bank and card statements (CSV, Excel, digital and scanned PDF), receipts and invoices, POS and delivery payouts, accounting exports, loan schedules and prior-year statements. Each value keeps its source pointer. Duplicate documents, duplicate import rows, unreadable fields and statements that do not foot are flagged before anything is categorized.</li>
+        <li><b>Chart of accounts with evidence</b>Starts from an industry and entity template (café, restaurant, contractor, service business, sole proprietor or corporation) and adds accounts only when the documents prove they are needed, for example a payment processor clearing account because there are Square deposits. Every account shows why it is there, stays editable and needs approval. Multiple locations use a location dimension instead of duplicated accounts.</li>
+        <li><b>Tiered categorization</b>Rules, then approved vendor memory, then receipt line items, then the model. Each result has a method, a confidence score and the evidence used. Personal spending on a company card goes to the shareholder account, not expenses. Owner and loan money is always reviewed by a person.</li>
+        <li><b>Reconciliation &amp; exception detection</b>Bank and card statements foot and tie to the ledger; processor settlements are rebuilt as gross sales minus refunds and fees and compared to the deposit; transfers are matched on both sides so they are booked once; receipts are matched by amount, date and vendor; loan payments are split from the schedule; open receivables are matched to customer payments; missing documents are listed.</li>
+        <li><b>Balanced journal proposals</b>Every proposal is validated in code: debits equal credits to the cent, every account exists in the approved chart, sales tax is split correctly (zero-rated groceries, exempt bank fees and insurance, 13% HST elsewhere). Proposals stay drafts until a person approves them, and only approved entries can be posted.</li>
+        <li><b>Financial assistant</b>Calculates revenue, margins, cost trends, merchant fee rates and close readiness from the ledger, compares with prior months, flags anomalies and answers questions with citations to journal entries. When the data is missing, such as a payroll register, it says what it cannot know instead of guessing.</li>
+      </ol>
+      <h2>How financial hallucinations are prevented</h2>
+      <ul class="ticks">
+        <li><b>The model never does arithmetic.</b> Totals, tax splits, balances, ratios and variances come from tested Python (Decimal, integer cents). The model chooses between accounts and writes explanations.</li>
+        <li><b>Structured outputs only.</b> Every model response is validated against a Pydantic schema; an unknown account, a missing reason or malformed output triggers a retry, then escalation.</li>
+        <li><b>Independent checks.</b> Statements must foot, journals must balance, bank and card balances must tie to their statements, and processor deposits must equal gross minus refunds and fees.</li>
+        <li><b>Policy rules over model opinion.</b> Inflows from the owner, lenders or the business’s own accounts can never be classified as revenue, whatever the model says.</li>
+        <li><b>Evidence or silence.</b> Assistant answers cite journal entries and source rows, and state their limits when the data is incomplete.</li>
+        <li><b>Versioned and auditable.</b> Prompt, model and schema versions are stored with every decision, so a regression suite can replay past months whenever a prompt or model changes.</li>
+      </ul>
+      <h2>Estimated processing cost: 1,000 bank transactions and 100 receipts</h2>
+      <div class="cs-table" style="overflow-x:auto"><table class="hitl cost"><thead><tr><th>Step</th><th>Volume &amp; method</th><th>Approx. tokens</th><th>Est. cost</th></tr></thead><tbody>
+        <tr><td>Rules &amp; client memory</td><td>~700 transactions (70%) in code</td><td>0</td><td>$0.00</td></tr>
+        <tr><td>Small model, batched</td><td>~250 transactions, 25 per call (10 calls)</td><td>25k in / 15k out</td><td>≈ $0.10</td></tr>
+        <tr><td>Larger model for hard cases</td><td>~50 transactions with full context</td><td>75k in / 15k out</td><td>≈ $0.45</td></tr>
+        <tr><td>Receipt OCR</td><td>100 receipts, open-source OCR first, cloud OCR for poor scans</td><td>–</td><td>≈ $0.05–0.15</td></tr>
+        <tr><td>Receipt structuring</td><td>100 receipts to the small model with a strict schema</td><td>150k in / 40k out</td><td>≈ $0.35</td></tr>
+        <tr><td><b>Total</b></td><td>Plus ~50% headroom for retries and second-opinion checks</td><td></td><td><b>≈ $1–2</b></td></tr>
+      </tbody></table></div>
+      <p class="note">Assumes list prices of about $1 / $5 per million input / output tokens for a small model and $3 / $15 for a larger one; prompt caching of the chart of accounts and client memory lowers it further. The share handled by rules grows every month as approved decisions are remembered, so cost per client falls over time.</p>
+      <h2>Testing &amp; acceptance</h2>
+      <ul class="ticks">
+        <li>Labelled evaluation sets per industry with deliberately planted errors: duplicates, mis-footed statements, owner deposits, loans, transfers, refunds, chargebacks, split receipts and capital purchases.</li>
+        <li>Metrics reported on every run: categorization accuracy on auto-accepted items, escalation recall on must-review items, chart-of-accounts alignment, journals balanced, transfers or loans recognised as revenue (must be zero) and cross-tenant leakage tests (must be zero).</li>
+        <li>Regression suite in CI that replays approved months whenever a prompt, model or rule changes, with cost per run tracked alongside accuracy.</li>
+        <li>Tenant isolation through Postgres row-level security and per-client memory; no client’s data is ever used in another client’s prompts.</li>
+      </ul>
+      <h2>Where a person stays in the loop</h2>
+      <div class="cs-table" style="overflow-x:auto"><table class="hitl"><thead><tr><th>Moment</th><th>What happens</th></tr></thead><tbody>
+        <tr><td>Chart of accounts</td><td>Recommended with evidence; the accountant edits names, removes or adds accounts and approves before anything is categorized.</td></tr>
+        <tr><td>Low confidence</td><td>Below the client’s threshold, the transaction goes to the review queue with the model’s suggestion and its reasoning.</td></tr>
+        <tr><td>Owner, loan &amp; equity money</td><td>Always reviewed, regardless of confidence. Revenue is blocked for these inflows.</td></tr>
+        <tr><td>Exceptions</td><td>Settlement variances, one-sided transfers, missing receipts and unreadable documents are listed with the next action, not silently plugged.</td></tr>
+        <tr><td>Posting &amp; statements</td><td>AI never posts journal entries or releases financial statements; a person approves and posts.</td></tr>
+        <tr><td>Corrections</td><td>Every correction can be saved as client memory, so the same vendor is handled correctly next month.</td></tr>
+      </tbody></table></div>
+      <p class="note">Interactive demo built to show the approach. The business, people and data are fictional. In production, extraction and categorization run in a Python service called by the platform’s backend through queues, with results written to Postgres for review.</p>
+      <div class="pager"><a href="make-ai-agents-supabase-crm-whatsapp-quickbooks.html"><span>← Previous project</span><b>Make.com AI agents for a Supabase CRM: WhatsApp, Instagram, QuickBooks &amp; instant quotes</b></a><a class="next" href="ai-lead-intelligence-crm-automation.html"><span>Next project →</span><b>AI-powered lead intelligence &amp; CRM automation</b></a></div>
+    </div>
+    <aside class="cs-side">
+      <div class="side-card"><h3>Tools and technologies</h3><div class="chips"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>pandas</span><span>Decimal maths</span><span>Claude API</span><span>Structured outputs</span><span>PaddleOCR / Tesseract</span><span>pdfplumber</span><span>Supabase Postgres</span><span>Row-level security</span><span>Supabase Queues</span><span>NestJS</span><span>Next.js</span><span>pytest</span><span>Eval harness</span></div></div>
+      <div class="side-card"><h3>Accounting covered</h3><div class="chips"><span>Double-entry</span><span>Trial balance</span><span>Bank reconciliation</span><span>Clearing accounts</span><span>HST / GST</span><span>Capitalization</span><span>Loan amortization</span><span>Accounts receivable</span><span>Shareholder loans</span><span>Month-end close</span></div></div>
+      <div class="side-card dark"><h3>Building accounting software with AI?</h3><p>Send me a sample month of statements and receipts. I’ll show you which transactions rules can handle, where the model is needed, and what accuracy and cost to expect on your data.</p><a class="btn" href="mailto:nafeesa.bizprospex@gmail.com?subject=Project enquiry: Accounting AI">Start a project</a></div>
+    </aside>
+  </div>
+</section>
+<section class="white">
+  <span class="kicker">More work</span>
+  <h2>Other projects</h2>
+  <div class="more-grid"><a class="more-card" href="retail-margin-reporting-liquor-stores.html"><img src="../images/retail-margin-report.png" alt="" loading="lazy" onerror="this.remove()"><div><span>Python · Finance</span><b>Retail margin reporting for liquor stores</b><p>GP baselines, monthly margin reports and tested pandas code.</p></div></a><a class="more-card" href="multi-agent-rfp-response-assistant.html"><img src="../images/rfp-assistant-architecture.png" alt="" loading="lazy" onerror="this.remove()"><div><span>Python · Multi-agent</span><b>Multi-agent RFP response assistant</b><p>Retrieval, drafting and review agents with human sign-off.</p></div></a><a class="more-card" href="make-ai-agents-supabase-crm-whatsapp-quickbooks.html"><img src="../images/crm-automation-agents-hub.png" alt="" loading="lazy"><div><span>Make.com · QuickBooks</span><b>AI agents for a Supabase CRM</b><p>Quotes with GCT, QuickBooks reminders and approval before sending.</p></div></a></div>
+</section>
+</main>
+<footer><span>© <span id="y"></span> Nafeesa A. AI Automation Specialist.</span><div><a class="pill" href="../index.html" style="text-decoration:none">Home</a><a class="pill" href="mailto:nafeesa.bizprospex@gmail.com" style="text-decoration:none">Email me</a></div></footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+var bar=document.getElementById('bar'),nav=document.getElementById('nav'),R=document.documentElement;
+function onScroll(){var h=R.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';nav.classList.toggle('solid',scrollY>40)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){var t=b.textContent;function done(){b.textContent='Link copied';setTimeout(function(){b.textContent=t},1800)}
+ if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(done,function(){prompt('Copy this link',location.href)})}else{prompt('Copy this link',location.href)}}});
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function c(x){return Math.round(x*100)}               // dollars -> integer cents
+function money(v,plain){var n=(Math.abs(v)/100).toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2});return (v<0?'−':'')+(plain?'':'$')+n}
+function pct(a,b){return b?(a/b*100):0}
+function hst(gross){return Math.round(gross*13/113)}   // HST portion of a 13%-inclusive amount, in cents
+
+/* ================= reference data ================= */
+var ACC={
+ 1000:['Business chequing ••4821','asset'],1010:['Savings ••9921','asset'],1050:['Cash float','asset'],1060:['Square clearing','asset'],
+ 1200:['Accounts receivable','asset'],1300:['Inventory: food & beverage','asset'],1500:['Café equipment','asset'],1510:['Accumulated depreciation: equipment','asset'],
+ 2000:['Accounts payable','liability'],2100:['Visa business card ••7730','liability'],2200:['HST collected','liability'],2205:['HST recoverable (ITCs)','liability'],
+ 2300:['Payroll clearing','liability'],2400:['Equipment loan payable','liability'],2600:['Due to / from shareholder','liability'],
+ 3000:['Share capital','equity'],3500:['Retained earnings','equity'],3100:['Owner contributions','equity'],3200:['Owner drawings','equity'],3300:['Owner’s capital','equity'],
+ 4000:['Café sales: food & beverage','revenue'],4100:['Catering revenue','revenue'],4200:['Delivery platform sales','revenue'],
+ 5000:['COGS: coffee & tea','cogs'],5010:['COGS: dairy','cogs'],5020:['COGS: food & produce','cogs'],5030:['COGS: bakery','cogs'],5050:['Packaging & disposables','cogs'],5060:['COGS: beer & wine','cogs'],
+ 5100:['Subcontractors','cogs'],5110:['Job materials','cogs'],
+ 6000:['Wages & benefits','expense'],6100:['Rent','expense'],6200:['Utilities','expense'],6300:['Merchant processing fees','expense'],6400:['Repairs & maintenance','expense'],
+ 6450:['Vehicle & fuel','expense'],6500:['Software subscriptions','expense'],6600:['Marketing & advertising','expense'],6700:['Bank charges','expense'],6800:['Insurance','expense'],
+ 6900:['Interest expense','expense'],6950:['Telephone & internet','expense'],6960:['Supplies & smallwares','expense'],6970:['Delivery platform commissions','expense'],6980:['Professional fees','expense']
+};
+function an(n){return ACC[n]?n+' '+ACC[n][0]:String(n)}
+var BANK={name:'Business chequing ••4821',file:'chequing_4821_nov2026.csv',opening:c(18420.55),closing:c(13488.40),rows:[
+ ['B01','2026-11-01','PAD LANDLORD PROPERTIES INC RENT',-4520],
+ ['B02','2026-11-02','E-TRANSFER RECEIVED J PATEL',5000],
+ ['B03','2026-11-03','SQUARE INC DEPOSIT SQ261103',6412.38],
+ ['B04','2026-11-04','SYSCO CANADA INV 88213',-612.40],
+ ['B05','2026-11-04','SYSCO CANADA INV 88213',-612.40],
+ ['B06','2026-11-05','PAD CITY HYDRO ELECTRIC',-386.22],
+ ['B07','2026-11-06','PRESTIGE DAIRY CO',-948.30],
+ ['B08','2026-11-07','TRANSFER TO SAV ••9921',-3000],
+ ['B09','2026-11-08','BEAN ROASTERS WHOLESALE',-1284],
+ ['B10','2026-11-10','SQUARE INC DEPOSIT SQ261110',6964.62],
+ ['B11','2026-11-10','CITYLINK TELECOM',-169.50],
+ ['B12','2026-11-12','LOAN PMT EQUIP FIN #4471',-1150],
+ ['B13','2026-11-13','PAYROLL SVC NET PAY BATCH 1',-6820],
+ ['B14','2026-11-14','UBER EATS CANADA PAYOUT',1214.66],
+ ['B15','2026-11-17','SQUARE INC DEPOSIT SQ261117',7028.80],
+ ['B16','2026-11-18','SYSCO CANADA INV 88902',-2214.70],
+ ['B17','2026-11-18','VISA PAYMENT ••7730',-2410.85],
+ ['B18','2026-11-20','PRESTIGE DAIRY CO',-1012.60],
+ ['B19','2026-11-20','MONTHLY ACCOUNT FEE',-24.95],
+ ['B20','2026-11-21','COSTCO WHOLESALE #535',-318.64],
+ ['B21','2026-11-22','E-TRANSFER RECEIVED BRIGHTPATH CONSULTING',904],
+ ['B22','2026-11-24','SQUARE INC DEPOSIT SQ261124',6636.55],
+ ['B23','2026-11-25','BEAN ROASTERS WHOLESALE',-1284],
+ ['B24','2026-11-26','ESPRESSO TECH SERVICES',-3955],
+ ['B25','2026-11-27','PAYROLL SVC NET PAY BATCH 2',-6910],
+ ['B26','2026-11-27','SWEET CRUMB BAKERY',-1860],
+ ['B27','2026-11-28','SHIELDLINE INSURANCE',-212]
+]};
+var CARD={name:'Visa business card ••7730',file:'visa_7730_nov2026.pdf',opening:c(2410.85),closing:c(1051.77),rows:[
+ ['C01','2026-11-03','AMAZON.CA MARKETPLACE',-142.37],
+ ['C02','2026-11-05','CANVA PRO SUBSCRIPTION',-16.99],
+ ['C03','2026-11-09','META ADS',-250],
+ ['C04','2026-11-11','NETFLIX.COM',-20.99],
+ ['C05','2026-11-16','HARDWARE HUB #12',-88.12],
+ ['C06','2026-11-19','PAYMENT RECEIVED THANK YOU',2410.85],
+ ['C07','2026-11-23','AMAZON.CA MARKETPLACE',-459],
+ ['C08','2026-11-25','FUELUP GAS #44',-74.30]
+]};
+// answer key prepared by an accountant: expected account, or REVIEW for items that must be escalated
+var KEY={B01:6100,B02:'REVIEW',B03:1060,B04:5020,B05:'DUP',B06:6200,B07:5010,B08:1010,B09:5000,B10:1060,B11:6950,B12:2400,B13:2300,B14:4200,B15:1060,B16:5020,B17:2100,B18:5010,B19:6700,B20:'REVIEW',B21:1200,B22:1060,B23:5000,B24:1500,B25:2300,B26:5030,B27:6800,
+ C01:5050,C02:6500,C03:6600,C04:2600,C05:6400,C06:'MATCHED',C07:'REVIEW',C08:6450};
+var NOT_REVENUE_KINDS={owner:1,transfer:1,loan:1};
+var SQUARE=[ // weekly payout report
+ {id:'SQ1',dep:'B03',wk:'Oct 27 – Nov 2',sales:c(5800),tax:c(754),refund:0,refTax:0,fees:c(141.62)},
+ {id:'SQ2',dep:'B10',wk:'Nov 3 – Nov 9',sales:c(6300),tax:c(819),refund:0,refTax:0,fees:c(154.38)},
+ {id:'SQ3',dep:'B15',wk:'Nov 10 – Nov 16',sales:c(6400),tax:c(832),refund:c(40),refTax:c(5.20),fees:c(158)},
+ {id:'SQ4',dep:'B22',wk:'Nov 17 – Nov 23',sales:c(6050),tax:c(786.50),refund:0,refTax:0,fees:c(149.95)}
+];
+var UBER={sales:c(1430),tax:c(185.90),comm:c(355.08),commTax:c(46.16)};
+var LOAN={pmt:19,principal:c(962.60),interest:c(187.40),after:c(21532.18)};
+var AR={inv:'INV-1042',cust:'Brightpath Consulting',date:'2026-10-28',amt:c(904)};
+var RECEIPTS=[
+ {id:'R1',file:'sysco_88213.pdf',vendor:'SYSCO CANADA',ref:'88213',date:'2026-11-03',total:c(612.40),lines:[['Produce & dry goods (zero-rated)',5020,c(590),0],['Sanitizer & cleaning supplies',6960,c(19.82),c(2.58)]]},
+ {id:'R2',file:'amazon_order_7024.pdf',vendor:'AMAZON.CA',ref:'702-4418',date:'2026-11-02',total:c(142.37),lines:[['12 oz hot cups, case of 1,000',5050,c(89.99),c(11.70)],['Sip lids, case of 1,000',5050,c(36),c(4.68)]]},
+ {id:'R3',file:'espresso_tech_ET-5531.pdf',vendor:'ESPRESSO TECH SERVICES',ref:'ET-5531',date:'2026-11-26',total:c(3955),lines:[['ProGrind E80 commercial grinder',1500,c(3500),c(455)]]},
+ {id:'R4',file:'prestige_dairy_scan.jpg',vendor:'PRESTIGE DAIRY CO',ref:'PD-3307',date:null,total:c(948.30),lines:[['Milk 3.25%, oat milk, 35% cream (zero-rated)',5010,c(948.30),0]]}
+];
+var MEMORY0=[ // decisions approved in earlier months: vendor pattern -> account, tax code
+ ['LANDLORD PROPERTIES',6100,'H13','approved 9 times since Feb'],['SYSCO CANADA',5020,'ZR','approved 21 times'],['CITY HYDRO',6200,'H13','approved 10 times'],
+ ['PRESTIGE DAIRY',5010,'ZR','approved 18 times'],['BEAN ROASTERS',5000,'ZR','approved 14 times'],['CITYLINK TELECOM',6950,'H13','approved 10 times'],
+ ['SWEET CRUMB BAKERY',5030,'ZR','approved 16 times'],['SHIELDLINE INSURANCE',6800,'EX','approved 10 times'],['CANVA',6500,'H13','approved 8 times'],['META ADS',6600,'H13','approved 6 times']
+];
+var LLM_OUT={ // pre-recorded schema-valid responses for the sample (prompt categorize.v3.2)
+ C05:{acct:6400,conf:.86,tax:'H13',why:'Hardware store, small amount, café has an equipment and fit-out base; consistent with minor repairs. Not capitalizable (< $2,500).'},
+ C04:{acct:2600,conf:.93,tax:'NONE',why:'Consumer streaming subscription with no business use in a café; personal expense paid on the company card, so it is charged to the shareholder account, not expenses.'},
+ C08:{acct:6450,conf:.66,tax:'H13',why:'Fuel purchase. Catering revenue exists, so a delivery vehicle is plausible, but no vehicle is recorded on the prior-year statements. Medium confidence.'},
+ B20:{acct:6960,conf:.52,tax:'H13',why:'Costco sells both café supplies and personal goods. No receipt, so the business share cannot be confirmed. Possible personal spending.'},
+ C07:{acct:6960,conf:.41,tax:'H13',why:'Marketplace purchase over $400 without a receipt; could be smallwares, equipment or personal. Receipt needed before classification.'},
+ B02:{acct:2600,conf:.82,tax:'NONE',why:'Sender name matches the shareholder on file (J. Patel). Round-sum transfer with no invoice: most likely a shareholder loan to the company, possibly share capital.'}
+};
+var PRIOR={ // approved prior months (Sep, Oct) used for trends
+ rev:[c(24880),c(25110)],coffee:[c(2540),c(2568)],dairy:[c(1390),c(1420)],food:[c(2690),c(2742)],bakery:[c(1820),c(1790)],pack:[c(410),c(398)],feeRate:[2.15,2.17]
+};
+var OPENING={1000:c(18420.55),1010:c(12000),1050:c(300),1200:c(904),1300:c(2150),1500:c(18600),1510:-c(4200),2100:-c(2410.85),2200:-c(3140),2205:c(410),2400:-c(22494.78),3000:-c(100)};
+var DOCS=[
+ ['csv','#16a34a','chequing_4821_nov2026.csv','Bank statement · CSV'],['pdf','#dc2626','visa_7730_nov2026.pdf','Credit card statement · digital PDF'],
+ ['xls','#15803d','square_payouts_nov2026.xlsx','POS settlement report · Excel'],['pdf','#dc2626','ubereats_payout_1114.pdf','Delivery platform payout'],
+ ['pdf','#dc2626','sysco_88213.pdf','Supplier invoice'],['jpg','#7c3aed','IMG_2041.jpg','Phone photo of a receipt'],
+ ['pdf','#dc2626','amazon_order_7024.pdf','Online receipt'],['pdf','#dc2626','espresso_tech_ET-5531.pdf','Equipment invoice'],
+ ['jpg','#7c3aed','prestige_dairy_scan.jpg','Scanned invoice (low quality)'],['xls','#15803d','equipment_loan_schedule.xlsx','Loan amortization schedule'],
+ ['csv','#16a34a','ar_open_invoices_oct.csv','Accounting export · open receivables'],['pdf','#dc2626','fy2025_financial_statements.pdf','Prior-year financial statements']
+];
+var DOC_RESULT=[
+ ['okd','27 rows · opening & closing balance read · 1 duplicate row found'],['okd','8 rows · statement foots to closing balance'],['okd','4 weekly payouts · gross, refunds, fees, HST'],['okd','Sales, HST, commission, payout'],
+ ['okd','2 line items · HST $2.58 on supplies only'],['warn','Duplicate of sysco_88213.pdf (same vendor, invoice # and total): excluded'],['okd','2 line items · HST $16.38'],['okd','1 line item · $3,500 + HST $455 · capital item'],
+ ['warn','Total read · invoice date unreadable (OCR 41%): bank date used, flagged'],['okd','Payment 19: principal $962.60, interest $187.40'],['okd','1 open invoice: INV-1042, $904.00'],['okd','Opening balances & existing accounts extracted']
+];
+
+/* ================= state ================= */
+var S;
+function fresh(){return{processed:false,view:'docs',threshold:0.80,coa:null,coaApproved:false,profile:{ind:'cafe',ent:'corp',loc:'1',hst:'yes'},memory:MEMORY0.map(function(m){return m.slice()}),
+ res:{},jeStatus:{},jeFilter:'all',llm:{calls:0,tin:0,tout:0,cost:0},chat:[],logN:0}}
+var TX=[];BANK.rows.forEach(function(r,i){TX.push({id:r[0],src:'bank',row:i+2,date:r[1],desc:r[2],amt:c(r[3])})});
+CARD.rows.forEach(function(r,i){TX.push({id:r[0],src:'card',row:i+1,date:r[1],desc:r[2],amt:c(r[3])})});
+function tx(id){for(var i=0;i<TX.length;i++)if(TX[i].id===id)return TX[i]}
+
+/* ================= audit log & cost ================= */
+var t0=Date.now();
+function log(who,msg,meta){
+ S.logN++;var el=document.createElement('div');el.className='le '+who;
+ var s=Math.floor((Date.now()-t0)/1000),tm=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);
+ el.innerHTML='<span class="tm">'+tm+'</span><span class="who">'+esc(who)+'</span><br>'+msg+(meta?'<span class="meta">'+esc(meta)+'</span>':'');
+ $('log').prepend(el);
+}
+var PRICE={small:{i:1,o:5},large:{i:3,o:15}}; // assumed $ per million tokens
+function spend(model,tin,tout,calls){S.llm.calls+=calls||1;S.llm.tin+=tin;S.llm.tout+=tout;S.llm.cost+=(tin*PRICE[model].i+tout*PRICE[model].o)/1e6;meter()}
+function meter(){
+ var cats=TX.filter(function(t){return S.res[t.id]}),free=cats.filter(function(t){var m=S.res[t.id].method;return m!=='LLM'}).length;
+ var share=cats.length?Math.round(free/cats.length*100):0;
+ $('m-cost').textContent='$'+S.llm.cost.toFixed(4)+' · '+S.llm.calls+' model call'+(S.llm.calls===1?'':'s');
+ $('m-bar').style.width=share+'%';$('m-share').textContent='Rules & memory: '+share+'% of transactions';
+}
+
+/* ================= navigation ================= */
+function go(v){S.view=v;document.querySelectorAll('#snav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});render(v)}
+document.querySelectorAll('#snav button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
+function needProcess(){return '<div class="empty"><div><b>Process the documents first</b>Steps 2 to 6 work on the extracted data.<br><br><button class="sbtn" onclick="document.querySelector(\'[data-v=docs]\').click();document.getElementById(\'btn-process\').click()">▶ Process documents</button></div></div>'}
+function render(v){
+ if(v!=='docs'&&!S.processed){$('v-'+v).innerHTML=needProcess();return}
+ ({docs:function(){},coa:renderCOA,cat:renderCat,rec:renderRec,je:renderJE,ai:renderAI})[v]();
+ badges();
+}
+function badges(){
+ var rv=reviewList().length,ex=exceptions().length,dr=journals().filter(function(j){return jst(j)==='draft'}).length;
+ [['bd-cat',rv],['bd-rec',ex],['bd-je',S.processed?dr:0]].forEach(function(p){var e=$(p[0]);e.textContent=p[1];e.classList.toggle('on',S.processed&&p[1]>0)});
+ var nav=document.querySelectorAll('#snav button');
+ nav[0].classList.toggle('done',S.processed);nav[1].classList.toggle('done',S.coaApproved);nav[2].classList.toggle('done',S.processed&&rv===0);
+ var auto=0;TX.forEach(function(t){var r=S.res[t.id];if(r&&r.status==='auto')auto++});
+ $('s-auto').textContent=auto;$('s-rev').textContent=rv;
+ var js=journals();$('s-bal').textContent=S.processed?(js.filter(function(j){return j.balanced}).length+'/'+js.length):'–';
+ $('s-post').textContent=js.filter(function(j){return jst(j)==='posted'}).length;
+}
+
+/* ================= 1. documents ================= */
+function drawDocs(states){
+ $('docs').innerHTML=DOCS.map(function(d,i){var st=states[i]||['','Waiting'];
+  return '<div class="doc '+st[0]+'"><div class="ic" style="background:'+d[1]+'">'+d[0].toUpperCase()+'</div><div><b>'+esc(d[2])+'</b>'+esc(d[3])+'<div class="st">'+esc(st[1])+'</div></div></div>'}).join('');
+}
+function process(){
+ var btn=$('btn-process');btn.disabled=true;btn.textContent='Processing…';
+ var states=[],pipe=document.querySelectorAll('#pipe span'),i=0;
+ log('System','Run started for <b>Northside Grind Café Ltd.</b> · Nov 2026 · 12 files','run_id=nov26-001 · tenant=ngc-0142 · pipeline v1.4.0');
+ function step(){
+  pipe.forEach(function(p,k){p.className=k<Math.floor(i/2.4)?'dn':(k===Math.floor(i/2.4)?'on':'')});
+  if(i<DOCS.length){states[i]=['run','Reading…'];drawDocs(states);
+   var k=i;setTimeout(function(){states[k]=DOC_RESULT[k];drawDocs(states);
+    if(k===5)log('Validator','Duplicate document: <b>IMG_2041.jpg</b> matches sysco_88213.pdf (vendor, invoice #88213, total $612.40). Excluded.','check=doc_dedupe v2');
+    if(k===8)log('Validator','<b>prestige_dairy_scan.jpg</b>: invoice date unreadable (OCR confidence 41%). Used bank date 2026-11-06; flagged for review.','ocr=paddleocr 2.8 · fallback=cloud OCR');
+    i++;step()},170);return}
+  pipe.forEach(function(p){p.className='dn'});
+  // receipts structuring calls (small model)
+  spend('small',4*1500,4*380,4);
+  log('LLM','Structured 4 receipts into line items with tax codes (schema <b>ReceiptExtraction v2</b>). All 4 passed validation: line totals + tax = receipt total.','model=small · prompt=receipt_extract.v2.1 · 6.0k in / 1.5k out');
+  S.processed=true;categorizeAll(true);S.coa=genCOA();
+  log('Validator','Bank statement did not foot by <b>−$612.40</b>; difference equals duplicate import row 6 (B05 = B04). B05 excluded; statement now foots to $13,488.40.','check=statement_foot v1');
+  log('Validator','Visa statement foots: opening $2,410.85 + activity = closing $1,051.77.','check=statement_foot v1');
+  btn.textContent='✓ Processed';drawDocsOut();badges();
+ }
+ step();
+}
+function foot(acct,excl){var s=acct.opening;acct.rows.forEach(function(r){if(r[0]!==excl)s+=c(r[3])});return s}
+function drawDocsOut(){
+ var withDup=foot(BANK,null),noDup=foot(BANK,'B05');
+ var cardFoot=CARD.opening-CARD.rows.reduce(function(a,r){return a+c(r[3])},0);
+ var rows=BANK.rows.map(function(r,i){var cls=r[0]==='B05'?' class="dup"':'';return '<tr'+cls+'><td class="mono">'+(i+2)+'</td><td class="mono">'+r[0]+'</td><td>'+r[1]+'</td><td>'+esc(r[2])+'</td><td class="num">'+money(c(r[3]))+'</td></tr>'}).join('');
+ $('docs-out').innerHTML='<div class="card" style="margin-top:1rem"><h4>Validation results</h4><ul class="checks">'+
+  '<li class="b"><i>!</i><div><b>Bank statement did not foot on import</b>Opening '+money(BANK.opening)+' + 27 rows = '+money(withDup)+', but the printed closing balance is '+money(BANK.closing)+' (difference '+money(BANK.closing-withDup)+').<small>Root cause found in code, not guessed: the difference equals row 6, an exact repeat of row 5 (same date, vendor, invoice # and amount) from an overlapping export.</small></div></li>'+
+  '<li class="ok"><i>✓</i><div><b>Duplicate row excluded, statement now foots</b>'+money(BANK.opening)+' + 26 rows = '+money(noDup)+' = printed closing '+money(BANK.closing)+'.</div></li>'+
+  '<li class="ok"><i>✓</i><div><b>Credit card statement foots</b>Balance owed '+money(CARD.opening)+' − activity = '+money(cardFoot)+' = statement '+money(CARD.closing)+'.</div></li>'+
+  '<li class="w"><i>!</i><div><b>Duplicate document</b>IMG_2041.jpg is a photo of Sysco invoice 88213 already uploaded as PDF. Excluded so the purchase is not counted twice.</div></li>'+
+  '<li class="w"><i>!</i><div><b>Missing information</b>Prestige Dairy invoice date unreadable. Matched to the bank payment by vendor and exact amount; date taken from the bank and flagged.</div></li>'+
+  '<li class="ok"><i>✓</i><div><b>Receipts balance</b>For all 4 receipts, line items + tax = total, to the cent.</div></li>'+
+  '<li class="ok"><i>✓</i><div><b>Traceability</b>Every extracted value keeps its source: file, page and row (shown as the row number below and in every journal entry).</div></li>'+
+ '</ul></div><div class="card"><h4>Source view: '+esc(BANK.file)+'<small>CSV row numbers kept for traceability</small></h4><div class="tw"><table class="t"><thead><tr><th>Row</th><th>ID</th><th>Date</th><th>Description</th><th class="num">Amount</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
+ '<div class="row" style="display:flex;justify-content:flex-end"><button class="sbtn" onclick="document.querySelector(\'[data-v=coa]\').click()">Next: chart of accounts →</button></div>';
+}
+
+/* ================= 2. chart of accounts ================= */
+function genCOA(){
+ var p=S.profile,L=[];function add(n,why,src){if(!L.some(function(x){return x.no===n}))L.push({no:n,name:ACC[n][0],why:why,src:src,on:true})}
+ add(1000,'Operating bank account on the uploaded statement','Bank statement');add(1200,'Open customer invoice INV-1042 in the receivables export','AR export');add(2000,'Standard for supplier invoices on terms','Template');
+ add(3500,'Required for any incorporated business','Template');add(6700,'Monthly account fee on the bank statement (row 20)','Bank row 20');add(6800,'Shieldline Insurance payments','Bank row 28');add(6950,'CityLink Telecom payments','Bank row 12');add(6960,'Cleaning supplies on Sysco invoice 88213','Receipt R1');
+ if(p.ind==='cafe'||p.ind==='restaurant'){
+  add(1050,'Cafés keep a cash float for the till','Industry template');add(1300,'Food and beverage stock on hand (prior-year balance sheet)','FY2025 statements');add(4000,'Over-the-counter sales from the POS reports','Square reports');
+  add(5000,'Bean Roasters wholesale purchases','Bank rows 10, 24');add(5010,'Prestige Dairy purchases','Bank rows 8, 19');add(5020,'Sysco food purchases','Bank rows 5, 17');add(5030,'Sweet Crumb Bakery pastry purchases','Bank row 27');add(5050,'Cups and lids on the Amazon receipt','Receipt R2');
+  add(6100,'Monthly rent by pre-authorized debit','Bank row 2');add(6200,'Hydro payments','Bank row 7');add(6400,'Equipment repairs are routine for cafés','Industry template');add(6500,'Canva subscription on the card','Card row 2');add(6600,'Meta Ads on the card','Card row 3');
+  if(p.ind==='restaurant')add(5060,'Restaurants with a liquor licence track beer & wine cost separately','Industry template');
+ }else if(p.ind==='contractor'){
+  add(4000,'Contract revenue (renamed below)','Industry template');L[L.length-1].name='Contract revenue';add(5100,'Contractors usually pay subcontractors','Industry template');add(5110,'Materials bought for specific jobs','Industry template');add(6450,'Contractors run work vehicles','Industry template');add(6500,'Canva subscription on the card','Card row 2');add(6600,'Meta Ads on the card','Card row 3');add(6980,'Accounting and legal fees','Template');
+ }else{
+  add(4000,'Service revenue (renamed below)','Industry template');L[L.length-1].name='Service revenue';add(6100,'Monthly rent by pre-authorized debit','Bank row 2');add(6500,'Canva subscription on the card','Card row 2');add(6600,'Meta Ads on the card','Card row 3');add(6980,'Accounting and legal fees','Template');
+ }
+ // evidence-driven, whatever the template says
+ add(1010,'Transfers to savings ••9921 (bank row 9)','Bank row 9');add(1060,'4 Square deposits: sales flow through a processor, so a clearing account is needed to net fees and refunds','Square reports');add(6300,'Square fees deducted from every payout','Square reports');
+ add(4200,'Uber Eats payout: delivery sales tracked apart from counter sales','Uber Eats payout');add(6970,'Uber Eats commission deducted from the payout','Uber Eats payout');add(4100,'Catering invoice INV-1042','AR export');
+ add(2100,'Visa ••7730 statement and card payments from chequing','Card statement');add(2400,'Monthly payment to Equip Fin #4471 with an amortization schedule','Loan schedule');add(6900,'Interest portion of the loan payments','Loan schedule');
+ add(1500,'Grinder invoice over the $2,500 capitalization threshold; equipment on prior-year balance sheet','Receipt R3, FY2025');add(1510,'Needed alongside capitalized equipment','FY2025 statements');
+ add(2300,'Payroll provider net-pay batches; cleared by the payroll journal','Bank rows 14, 26');add(6000,'Wages expense, booked from the payroll register','Bank rows 14, 26');add(6450,'Fuel purchase on the card (vehicle use to confirm)','Card row 8');
+ if(p.hst==='yes'){add(2200,'HST collected on POS and delivery sales','Square reports');add(2205,'HST paid on purchases is recoverable as input tax credits','Receipts')}
+ if(p.ent==='corp'){add(2600,'Shareholder deposited funds and has personal charges on the card','Bank row 3, card row 4');add(3000,'Issued shares (prior-year balance sheet)','FY2025 statements')}
+ else{add(3100,'Owner money put into the business','Bank row 3');add(3200,'Personal spending paid by the business','Card row 4');add(3300,'Owner’s capital for a sole proprietorship','Template')}
+ L.sort(function(a,b){return a.no-b.no});return L;
+}
+var EXPECTED=[1000,1010,1050,1060,1200,1300,1500,1510,2000,2100,2200,2205,2300,2400,2600,3000,3500,4000,4100,4200,5000,5010,5020,5030,5050,6000,6100,6200,6300,6400,6450,6500,6600,6700,6800,6900,6950,6960,6970];
+function coaHas(n){return S.coa&&S.coa.some(function(a){return a.no===n&&a.on})}
+function renderCOA(){
+ var p=S.profile,on=S.coa.filter(function(a){return a.on}),hit=EXPECTED.filter(function(n){return coaHas(n)}).length;
+ var union=EXPECTED.length+on.filter(function(a){return EXPECTED.indexOf(a.no)<0}).length,align=Math.round(hit/union*100);
+ var req=[1000,1010,1050,1060,2100],reqOk=req.every(coaHas);
+ var groups=[['asset','Assets'],['liability','Liabilities'],['equity','Equity'],['revenue','Revenue'],['cogs','Cost of goods sold'],['expense','Operating expenses']];
+ var body=groups.map(function(g){var rs=S.coa.filter(function(a){return ACC[a.no][1]===g[0]});if(!rs.length)return '';
+  return '<tr class="grp"><td colspan="4">'+g[1]+'</td></tr>'+rs.map(function(a){return '<tr'+(a.on?'':' style="opacity:.45"')+'><td><input type="checkbox" data-coa="'+a.no+'" '+(a.on?'checked':'')+' '+(S.coaApproved?'disabled':'')+'></td><td class="mono">'+a.no+'</td><td><input class="coa-in" data-coaname="'+a.no+'" value="'+esc(a.name)+'" '+(S.coaApproved?'disabled':'')+'></td><td><div class="ev" style="margin:0">'+esc(a.why)+'</div><span class="tag dr">'+esc(a.src)+'</span></td></tr>'}).join('')}).join('');
+ $('v-coa').innerHTML='<div class="vh"><div><h3>2 · Chart of accounts, recommended with evidence</h3><p>Built from the business profile plus what the documents prove. Change the profile to see the recommendation adapt, rename or untick accounts, then approve. Categorization only uses approved accounts.</p></div>'+
+ (S.coaApproved?'<span class="tag ok" style="font-size:.8rem;padding:.35rem .7rem">✓ Approved by accountant</span>':'<button class="sbtn ok" id="coa-ok">✓ Approve chart of accounts</button>')+'</div>'+
+ '<div class="card"><h4>Business profile</h4><div class="fgrid">'+
+  sel('ind','Industry',[['cafe','Café'],['restaurant','Restaurant'],['contractor','Independent contractor'],['service','Service business']])+
+  sel('ent','Legal structure',[['corp','Corporation'],['sole','Sole proprietor']])+sel('loc','Locations',[['1','1 location'],['2','2 locations']])+sel('hst','HST registrant',[['yes','Yes'],['no','No']])+
+ '</div>'+(p.loc==='2'?'<div class="note-b i" style="margin:.7rem 0 0">Multiple locations: tracked with a <b>location dimension</b> on every transaction (Queen St / Dundas St) rather than duplicated accounts, so reports can be cut by location without doubling the chart.</div>':'')+'</div>'+
+ '<div class="kpis"><div class="kpi"><span>Accounts recommended</span><b>'+on.length+'</b></div><div class="kpi"><span>Alignment with accountant’s expected chart</span><b>'+align+'%</b><em class="'+(align>=90?'g':'a')+'">target ≥ 90%</em></div><div class="kpi"><span>Cash, bank &amp; clearing accounts</span><b>'+req.filter(coaHas).length+'/'+req.length+'</b><em class="'+(reqOk?'g':'r')+'">'+(reqOk?'all identified':'missing required')+'</em></div><div class="kpi"><span>Backed by document evidence</span><b>'+Math.round(pct(on.filter(function(a){return a.src.indexOf('template')<0&&a.src!=='Template'}).length,on.length))+'%</b></div></div>'+
+ '<div class="tw"><table class="t"><thead><tr><th></th><th>No.</th><th>Account name (editable)</th><th>Why it is recommended</th></tr></thead><tbody>'+body+'</tbody></table></div>';
+ document.querySelectorAll('#v-coa select').forEach(function(s){s.onchange=function(){S.profile[s.dataset.k]=s.value;S.coa=genCOA();S.coaApproved=false;log('System','Profile changed: '+esc(s.dataset.k)+' = '+esc(s.value)+'. Chart of accounts regenerated.','coa_recommender v1.3');renderCOA();badges()}});
+ document.querySelectorAll('[data-coa]').forEach(function(b){b.onchange=function(){var a=S.coa.filter(function(x){return x.no==b.dataset.coa})[0];a.on=b.checked;renderCOA()}});
+ document.querySelectorAll('[data-coaname]').forEach(function(i){i.onchange=function(){var a=S.coa.filter(function(x){return x.no==i.dataset.coaname})[0];log('Human','Renamed '+a.no+' “'+esc(a.name)+'” → “'+esc(i.value)+'”.');a.name=i.value}});
+ var ok=$('coa-ok');if(ok)ok.onclick=function(){S.coaApproved=true;log('Human','Chart of accounts approved: <b>'+on.length+' accounts</b>, '+align+'% aligned with expected chart.','approver=accountant · coa_version=2026-11-v1');renderCOA();badges()};
+}
+function sel(k,label,opts){return '<div class="fld"><label>'+label+'</label><select data-k="'+k+'" '+(S.coaApproved?'disabled':'')+'>'+opts.map(function(o){return '<option value="'+o[0]+'"'+(S.profile[k]===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'}
+
+/* ================= 3. categorization ================= */
+function memFor(desc){for(var i=0;i<S.memory.length;i++)if(desc.indexOf(S.memory[i][0])>=0)return S.memory[i];return null}
+function rcptFor(t){return RECEIPTS.filter(function(r){return r.total===-t.amt&&t.desc.indexOf(r.vendor.split(' ')[0])>=0&&!(r.vendor==='SYSCO CANADA'&&t.id==='B05')})[0]}
+function classify(t){
+ var d=t.desc,A=-t.amt;
+ if(t.id==='B05')return{acct:null,kind:'dup',method:'Rules',conf:1,status:'excluded',ev:'Exact duplicate of B04 (row 5); statement only foots without it.'};
+ if(/TRANSFER TO SAV/.test(d))return{acct:1010,kind:'transfer',method:'Rules',conf:.99,ev:'Internal transfer pattern to own savings ••9921. Savings statement not uploaded: one-sided match.'};
+ if(/VISA PAYMENT/.test(d))return{acct:2100,kind:'transfer',method:'Rules',conf:.99,ev:'Matched to card row C06 “PAYMENT RECEIVED” for '+money(-t.amt)+' on 11-19. Booked once.'};
+ if(/PAYMENT RECEIVED THANK YOU/.test(d))return{acct:null,kind:'matched',method:'Rules',conf:.99,status:'excluded',ev:'Other side of bank B17. No separate entry, otherwise the payment would be counted twice.'};
+ if(/SQUARE INC DEPOSIT/.test(d)){var sq=SQUARE.filter(function(s){return s.dep===t.id})[0];return{acct:1060,kind:'square',sq:sq,method:'Rules',conf:.99,ev:'Matched to Square payout '+sq.wk+'. Settles the Square clearing account.'}}
+ if(/UBER EATS/.test(d))return{acct:4200,kind:'uber',method:'Rules',conf:.98,ev:'Matched to Uber Eats payout statement: sales $1,430.00 + HST − commission = deposit.'};
+ if(/LOAN PMT/.test(d))return{acct:2400,kind:'loan',method:'Rules',conf:.99,ev:'Payment 19 on the amortization schedule: principal $962.60, interest $187.40.'};
+ if(/PAYROLL SVC/.test(d))return{acct:2300,kind:'payroll',method:'Rules',conf:.97,ev:'Payroll provider net-pay batch. Cleared by the payroll journal once the register is uploaded.'};
+ if(/MONTHLY ACCOUNT FEE/.test(d))return{acct:6700,kind:'exp',tax:'EX',method:'Rules',conf:.99,ev:'Bank service charge; exempt from HST.'};
+ if(/BRIGHTPATH/.test(d))return{acct:1200,kind:'ar',method:'Rules',conf:.98,ev:'Matches open invoice '+AR.inv+' ('+AR.cust+', '+money(AR.amt)+') exactly. Revenue was recognised in October.'};
+ var r=rcptFor(t);
+ if(r){if(r.lines.some(function(l){return l[1]===1500}))return{acct:1500,kind:'capex',rc:r,method:'Receipt',conf:.97,ev:'Invoice '+r.ref+': '+r.lines[0][0]+'. '+money(r.lines[0][2])+' ≥ $2,500 capitalization threshold: asset, not expense.'};
+  var m0=memFor(d);return{acct:r.lines[0][1],kind:'split',rc:r,method:'Receipt',conf:.97,ev:'Receipt '+r.ref+' line items'+(r.lines.length>1?' (split across '+r.lines.length+' lines)':'')+(m0?'; agrees with vendor history':'')+(r.date?'':'. Invoice date unreadable: bank date used.')}}
+ if(t.id==='B02'){var o=LLM_OUT.B02;return{acct:o.acct,kind:'owner',method:'LLM',conf:o.conf,policy:true,ev:o.why}}
+ var m=memFor(d);if(m)return{acct:m[1],kind:'exp',tax:m[2],method:'Memory',conf:.96,ev:'Client memory: '+m[0]+' → '+m[1]+' ('+m[3]+').'};
+ var L=LLM_OUT[t.id];if(L)return{acct:L.acct,kind:L.acct===2600?'personal':'exp',tax:L.tax,method:'LLM',conf:L.conf,ev:L.why};
+ return{acct:null,kind:'exp',method:'LLM',conf:0,ev:'No rule, memory or receipt.'};
+}
+function categorizeAll(first){
+ var llmIds=[];
+ TX.forEach(function(t){
+  var prev=S.res[t.id];if(prev&&prev.status==='approved')return;
+  var r=classify(t);
+  if(!r.status)r.status=(r.policy||r.conf<S.threshold)?'review':'auto';
+  if(r.method==='LLM')llmIds.push(t.id);
+  S.res[t.id]=r;
+ });
+ if(first){
+  var counts={Rules:0,Memory:0,Receipt:0,LLM:0};TX.forEach(function(t){counts[S.res[t.id].method]++});
+  log('Rules','Layer 1 handled <b>'+counts.Rules+'</b> transactions: transfers, processor deposits, loan, payroll, receivable, bank fee, duplicate.','rules v2.7 · 0 tokens');
+  log('Memory','Layers 2–3 handled <b>'+(counts.Memory+counts.Receipt)+'</b>: '+counts.Memory+' from approved vendor history, '+counts.Receipt+' from receipt line items.','client_memory=ngc-0142 · 0 tokens');
+  spend('small',2400,520,1);
+  log('LLM','Layer 4: <b>'+llmIds.length+'</b> remaining transactions sent in 1 batched call. Output validated against <b>CategorizationBatch v3</b>; all accounts exist in the chart.','model=small · prompt=categorize.v3.2 · temperature=0 · 2.4k in / 0.5k out');
+  var rv=reviewList();log('Validator','Threshold '+S.threshold.toFixed(2)+': '+rv.length+' sent to human review ('+rv.map(function(t){return t.id}).join(', ')+'). Owner money always reviewed (policy P-03).','policy_set v1.1');
+ }
+ meter();
+}
+function reviewList(){return TX.filter(function(t){var r=S.res[t.id];return r&&r.status==='review'})}
+function confBar(v){var col=v>=.9?'#16a34a':v>=S.threshold?'#2563eb':'#f59e0b';return '<span class="conf"><i style="--w:'+Math.round(v*100)+'%;--c:'+col+'"></i>'+v.toFixed(2)+'</span>'}
+function mtag(r){var m={Rules:['rule','Rule'],Memory:['mem','Memory'],Receipt:['rcpt','Receipt'],LLM:['llm','LLM'],Human:['hum','Human']}[r.method];return '<span class="tag '+m[0]+'">'+m[1]+'</span>'}
+function stag(r){return r.status==='auto'?'<span class="tag ok">Auto-accepted</span>':r.status==='review'?'<span class="tag rev">Needs review</span>':r.status==='approved'?'<span class="tag hum">Approved</span>':'<span class="tag x">'+(r.kind==='dup'?'Duplicate':'Matched, no entry')+'</span>'}
+function evalStats(){
+ var auto=0,ok=0,must=0,esc=0,revBad=0;
+ TX.forEach(function(t){var r=S.res[t.id],k=KEY[t.id];if(!r)return;
+  if(k==='REVIEW'){must++;if(r.status==='review'||r.status==='approved')esc++}
+  if(r.status==='auto'&&typeof k==='number'){auto++;if(r.acct===k)ok++}
+  if(r.status==='auto'&&k==='REVIEW'){auto++}
+  if(r.acct&&ACC[r.acct]&&ACC[r.acct][1]==='revenue'&&(NOT_REVENUE_KINDS[r.kind]||k==='REVIEW'&&t.id==='B02'))revBad++;
+ });
+ return{auto:auto,ok:ok,acc:auto?ok/auto*100:0,must:must,esc:esc,revBad:revBad};
+}
+function renderCat(){
+ var e=evalStats(),rv=reviewList();
+ var acctOpts=function(sel){return Object.keys(ACC).filter(function(n){return coaHas(+n)}).map(function(n){return '<option value="'+n+'"'+(+n===sel?' selected':'')+'>'+an(+n)+'</option>'}).join('')};
+ var q=rv.map(function(t){var r=S.res[t.id];return '<div class="rq" data-rq="'+t.id+'"><div class="rq-top"><span class="mono">'+t.id+'</span><b>'+esc(t.desc)+'</b><span style="color:var(--muted)">'+t.date+' · '+(t.src==='bank'?'chequing':'Visa')+'</span><span class="num">'+money(t.amt)+'</span></div>'+
+  '<p><b>'+(r.policy?'Policy P-03: owner money is always reviewed.':'Below threshold ('+r.conf.toFixed(2)+' &lt; '+S.threshold.toFixed(2)+').')+'</b> Model suggests '+an(r.acct)+'. '+esc(r.ev)+'</p>'+
+  '<div class="rq-act"><select>'+acctOpts(r.acct)+'</select><label><input type="checkbox" checked> Remember for this vendor</label><button class="sbtn sm ok" data-ap="'+t.id+'">Approve</button>'+(t.id==='B20'||t.id==='C07'?'<button class="sbtn sm ghost" data-ask="'+t.id+'">Request receipt</button>':'')+'</div><div class="err"></div></div>'}).join('');
+ var rows=TX.map(function(t){var r=S.res[t.id];return '<tr class="'+(r.status==='excluded'&&r.kind==='dup'?'dup':r.status==='review'?'hl':'')+'"><td class="mono">'+t.id+'</td><td>'+t.date.slice(5)+'</td><td>'+esc(t.desc)+'<div class="ev">'+esc(r.ev)+'</div></td><td class="num">'+money(t.amt)+'</td><td>'+(r.acct?esc(an(r.acct)):'–')+'</td><td>'+mtag(r)+'</td><td>'+confBar(r.conf)+'</td><td>'+stag(r)+'</td></tr>'}).join('');
+ $('v-cat').innerHTML='<div class="vh"><div><h3>3 · Transaction categorization</h3><p>Rules first, then this client’s approved history and receipt line items, then the model for what is left. Each result shows its method, confidence and evidence.</p></div></div>'+
+ (S.coaApproved?'':'<div class="note-b w">The chart of accounts has not been approved yet. Categories are proposals against the recommended chart; approve it in step 2 before posting.</div>')+
+ '<div class="kpis"><div class="kpi"><span>Accuracy on auto-accepted items (vs accountant key)</span><b>'+e.acc.toFixed(1)+'%</b><em class="'+(e.acc>=95?'g':'r')+'">'+e.ok+'/'+e.auto+' · target ≥ 95%</em></div><div class="kpi"><span>Must-review items escalated</span><b>'+e.esc+'/'+e.must+'</b><em class="'+(e.esc===e.must?'g':'r')+'">'+(e.esc===e.must?'none slipped through':'uncertain items auto-accepted!')+'</em></div><div class="kpi"><span>Loans, transfers or owner money as revenue</span><b>'+e.revBad+'</b><em class="'+(e.revBad?'r':'g')+'">must be 0</em></div><div class="kpi"><span>Handled without a model call</span><b>'+Math.round(pct(TX.filter(function(t){return S.res[t.id].method!=='LLM'}).length,TX.length))+'%</b><em class="g">$0 per transaction</em></div></div>'+
+ '<div class="thr">Auto-accept threshold <input type="range" id="thr" min="0.4" max="0.95" step="0.01" value="'+S.threshold+'"> <b id="thr-v">'+S.threshold.toFixed(2)+'</b><span style="color:var(--muted)">Lower it below 0.52 to watch uncertain Costco and Amazon purchases slip past review.</span></div>'+
+ (rv.length?'<div class="card"><h4>Human review queue<small>'+rv.length+' item'+(rv.length>1?'s':'')+'</small></h4>'+q+'</div>':'<div class="note-b g">Review queue is empty. Every transaction is either auto-accepted above the threshold or approved by a person.</div>')+
+ '<div class="tw"><table class="t"><thead><tr><th>ID</th><th>Date</th><th>Description &amp; evidence</th><th class="num">Amount</th><th>Account</th><th>Method</th><th>Confidence</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ $('thr').oninput=function(){$('thr-v').textContent=(+this.value).toFixed(2)};
+ $('thr').onchange=function(){S.threshold=+this.value;categorizeAll(false);var rv2=reviewList();log('Human','Threshold set to <b>'+S.threshold.toFixed(2)+'</b>. Review queue now '+rv2.length+'.','tenant setting · audit');renderCat();badges()};
+ document.querySelectorAll('[data-ap]').forEach(function(b){b.onclick=function(){approve(b.dataset.ap,b.closest('.rq'))}});
+ document.querySelectorAll('[data-ask]').forEach(function(b){b.onclick=function(){log('System','Receipt requested from owner for <b>'+b.dataset.ask+'</b> ('+esc(tx(b.dataset.ask).desc)+') by email and in-app task.','notify=owner · due 2026-12-05');b.textContent='✓ Requested';b.disabled=true}});
+}
+function approve(id,box){
+ var t=tx(id),r=S.res[id],acct=+box.querySelector('select').value,remember=box.querySelector('input[type=checkbox]').checked;
+ if(ACC[acct][1]==='revenue'&&(r.kind==='owner'||r.kind==='transfer'||r.kind==='loan')){
+  box.querySelector('.err').textContent='Blocked by validation rule R-07: an inflow from the shareholder cannot be recorded as revenue. Choose shareholder loan or share capital.';
+  log('Blocked','Attempt to classify <b>'+id+'</b> (owner e-transfer) as '+an(acct)+' rejected.','rule=R-07 no_revenue_from_owner_or_lender');return;
+ }
+ var kind=r.kind;if(acct===2600||acct===3000||acct===3100||acct===3200)kind=t.amt>0?'owner':'personal';else if(kind==='owner'||kind==='personal')kind='exp';
+ S.res[id]={acct:acct,kind:kind,tax:(acct===2600||acct===3000||ACC[acct][1]==='equity')?'NONE':(r.tax||'H13'),method:'Human',conf:1,status:'approved',ev:'Approved by accountant'+(acct!==r.acct?' (changed from '+r.acct+')':'')+'. '+r.ev};
+ log('Human','Approved <b>'+id+'</b> → '+an(acct)+(acct!==r.acct?' (model suggested '+r.acct+')':'')+'.','approver=accountant · decision stored');
+ if(remember&&kind!=='owner'){var vend=t.desc.replace(/ #\d+$/,'').replace(/ MARKETPLACE$/,'');S.memory.push([vend,acct,S.res[id].tax,'approved 1 time (Nov 2026)']);log('Memory','Saved: <b>'+esc(vend)+'</b> → '+acct+' for future months. Next time this vendor costs $0 to classify.','client_memory=ngc-0142 v'+S.memory.length)}
+ renderCat();badges();
+}
+
+/* ================= journals ================= */
+var BANKACCT={bank:1000,card:2100};
+function line(acct,dr,cr){return{acct:acct,dr:dr||0,cr:cr||0}}
+function journals(){
+ if(!S.processed)return[];
+ var J=[],cur='';function je(date,memo,lines,src,flag){var id='JE-'+cur;if(J.some(function(x){return x.id===id}))id+='R';var d=0,k=0;lines=lines.filter(function(l){return l.dr||l.cr});lines.forEach(function(l){d+=l.dr;k+=l.cr});
+  var bad=lines.filter(function(l){return !coaHas(l.acct)}).map(function(l){return l.acct});
+  J.push({id:id,date:date,memo:memo,lines:lines,src:src,flag:flag||'',dr:d,cr:k,balanced:d===k&&d>0,badAcct:bad})}
+ // Square sales from payout reports
+ SQUARE.forEach(function(s){cur=s.id;je(BANK.rows.filter(function(r){return r[0]===s.dep})[0][1],'Square sales, '+s.wk,[line(1060,s.sales+s.tax),line(4000,0,s.sales),line(2200,0,s.tax)],'square_payouts_nov2026.xlsx · '+s.id);
+  if(s.refund)je(BANK.rows.filter(function(r){return r[0]===s.dep})[0][1],'Square refunds, '+s.wk,[line(4000,s.refund),line(2200,s.refTax),line(1060,0,s.refund+s.refTax)],'square_payouts_nov2026.xlsx · '+s.id+' refunds')});
+ TX.forEach(function(t){
+  var r=S.res[t.id];if(!r||r.status==='review'||r.status==='excluded')return;
+  cur=t.id;var B=BANKACCT[t.src],A=Math.abs(t.amt),src=(t.src==='bank'?BANK.file+' · row '+t.row:CARD.file+' · line '+t.row)+' · '+t.id;
+  switch(r.kind){
+   case 'square':var sq=r.sq;var exp=sq.sales+sq.tax-sq.refund-sq.refTax-sq.fees;
+    je(t.date,'Square deposit '+sq.wk,[line(1000,A),line(6300,sq.fees),line(1060,0,A+sq.fees)],src+' · '+sq.id,A!==exp?'Deposit is '+money(A-exp)+' versus the payout report ('+money(exp)+'). The difference stays in Square clearing as an exception; not plugged.':'');break;
+   case 'uber':je(t.date,'Uber Eats payout',[line(1000,A),line(6970,UBER.comm),line(2205,UBER.commTax),line(4200,0,UBER.sales),line(2200,0,UBER.tax)],src+' · ubereats_payout_1114.pdf');break;
+   case 'transfer':if(r.acct===1010)je(t.date,'Transfer to savings',[line(1010,A),line(1000,0,A)],src,'Savings statement not uploaded: other side unconfirmed.');else je(t.date,'Visa payment from chequing',[line(2100,A),line(1000,0,A)],src+' ↔ '+CARD.file+' · C06');break;
+   case 'loan':je(t.date,'Equipment loan payment 19',[line(2400,LOAN.principal),line(6900,LOAN.interest),line(1000,0,A)],src+' · equipment_loan_schedule.xlsx · pmt 19');break;
+   case 'payroll':je(t.date,'Payroll net pay',[line(2300,A),line(1000,0,A)],src,'Payroll register not uploaded: wages, source deductions and remittances will be booked from it to clear 2300.');break;
+   case 'ar':je(t.date,'Payment received, '+AR.inv,[line(1000,A),line(1200,0,A)],src+' · ar_open_invoices_oct.csv · '+AR.inv);break;
+   case 'owner':je(t.date,'Funds from shareholder',[line(1000,A),line(r.acct,0,A)],src);break;
+   case 'personal':je(t.date,'Personal charge on company card',[line(r.acct,A),line(B,0,A)],src);break;
+   case 'capex':case 'split':var L=[],itc=0;r.rc.lines.forEach(function(l){L.push(line(l[1],l[2]));itc+=l[3]});if(itc)L.push(line(2205,itc));L.push(line(B,0,A));
+    je(t.date,r.kind==='capex'?'Equipment purchase, '+r.rc.ref:'Purchase per receipt '+r.rc.ref,L,src+' · '+r.rc.file,r.kind==='capex'?'Capitalized: depreciate over useful life (CCA class 8 for tax).':(r.rc.date?'':'Invoice date unreadable: bank date used.'));break;
+   default:var tax=r.tax==='H13'?hst(A):0;je(t.date,(ACC[r.acct]||['?'])[0]+': '+t.desc.toLowerCase().replace(/(^|\s)\S/g,function(s){return s.toUpperCase()}),[line(r.acct,A-tax),line(2205,tax),line(B,0,A)],src,
+     r.tax==='ZR'?'Zero-rated supply: no HST.':r.tax==='EX'?'HST-exempt: no input tax credit.':'');
+  }
+ });
+ return J;
+}
+function jst(j){return S.jeStatus[j.id+'|'+j.dr]||'draft'}
+function setJst(j,v){S.jeStatus[j.id+'|'+j.dr]=v}
+function inMem0(d){return MEMORY0.some(function(m){return d.indexOf(m[0])>=0})}
+
+/* ================= 4. reconciliation ================= */
+function exceptions(){
+ if(!S.processed)return[];
+ var x=[];x.push({k:'sq',t:'Square payout Nov 17–23 is $50.00 short of the report',a:'Request the Square dispute/adjustment report; likely a chargeback. Left in clearing until explained.'});
+ x.push({k:'sav',t:'Transfer to savings ••9921 is one-sided',a:'Upload the savings statement to confirm the $3,000.00 arrived.'});
+ x.push({k:'pay',t:'Payroll register missing for 2 net-pay batches ($13,730.00)',a:'Upload the payroll register so wages, deductions and remittances can be booked.'});
+ TX.forEach(function(t){var r=S.res[t.id];if(t.amt<-c(75)&&!rcptFor(t)&&r&&(r.kind==='exp'||r.kind==='personal')&&!inMem0(t.desc)&&t.id!=='C04')x.push({k:'rc'+t.id,t:'No receipt for '+t.desc+' ('+money(t.amt)+')',a:'Receipt needed to support the expense and claim the HST credit.'})});
+ return x;
+}
+function renderRec(){
+ var J=journals(),bal=function(acct){var b=OPENING[acct]||0;J.forEach(function(j){j.lines.forEach(function(l){if(l.acct===acct)b+=l.dr-l.cr})});return b};
+ var unb=TX.filter(function(t){var r=S.res[t.id];return t.src==='bank'&&r&&r.status==='review'});
+ var book=bal(1000),bookAdj=book+unb.reduce(function(a,t){return a+t.amt},0);
+ var cardBook=-bal(2100),unc=TX.filter(function(t){var r=S.res[t.id];return t.src==='card'&&r&&r.status==='review'}),cardAdj=cardBook-unc.reduce(function(a,t){return a+t.amt},0);
+ var sqRows=SQUARE.map(function(s){var dep=c(BANK.rows.filter(function(r){return r[0]===s.dep})[0][3]),exp=s.sales+s.tax-s.refund-s.refTax-s.fees,v=dep-exp;
+  return '<tr'+(v?' class="hl"':'')+'><td>'+s.wk+'</td><td class="num">'+money(s.sales+s.tax)+'</td><td class="num">'+money(-(s.refund+s.refTax))+'</td><td class="num">'+money(-s.fees)+'</td><td class="num">'+money(exp)+'</td><td class="num">'+money(dep)+'</td><td class="num">'+(v?'<b style="color:#b91c1c">'+money(v)+'</b>':'<span class="tag ok">0.00</span>')+'</td></tr>'}).join('');
+ var gross=SQUARE.reduce(function(a,s){return a+s.sales+s.tax},0),fees=SQUARE.reduce(function(a,s){return a+s.fees},0);
+ var rmatch=RECEIPTS.map(function(r){var t=TX.filter(function(x){return rcptFor(x)===r})[0];var dd=t&&r.date?Math.abs((new Date(t.date)-new Date(r.date))/864e5):null;
+  return '<tr><td>'+esc(r.file)+'</td><td>'+esc(r.vendor)+'</td><td class="num">'+money(r.total)+'</td><td class="mono">'+(t?t.id:'–')+'</td><td>'+(t?'Amount exact · vendor match · '+(dd===null?'<b style="color:#b45309">date unreadable</b>':'date Δ '+dd+' day'+(dd===1?'':'s')):'Unmatched')+'</td><td>'+(t?'<span class="tag ok">Matched</span>':'<span class="tag rev">Open</span>')+'</td></tr>'}).join('');
+ var ex=exceptions();
+ $('v-rec').innerHTML='<div class="vh"><div><h3>4 · Reconciliation &amp; exceptions</h3><p>Statements are tied to the ledger, processor payouts are rebuilt from gross sales, transfers are matched on both sides and receipts are matched to payments. Anything that does not tie becomes an exception with a next action.</p></div></div>'+
+ '<div class="two"><div class="card"><h4>Bank reconciliation · chequing ••4821</h4><table class="t"><tbody>'+
+  '<tr><td>Ledger balance (opening + proposed entries)</td><td class="num">'+money(book)+'</td></tr>'+
+  (unb.length?'<tr><td>Add: '+unb.length+' item(s) awaiting review ('+unb.map(function(t){return t.id}).join(', ')+')</td><td class="num">'+money(bookAdj-book)+'</td></tr>':'')+
+  '<tr><td><b>Adjusted ledger balance</b></td><td class="num"><b>'+money(bookAdj)+'</b></td></tr><tr><td>Statement closing balance</td><td class="num">'+money(BANK.closing)+'</td></tr>'+
+  '<tr><td><b>Difference</b></td><td class="num">'+(bookAdj===BANK.closing?'<span class="tag ok">$0.00 · reconciled</span>':'<b style="color:#b91c1c">'+money(bookAdj-BANK.closing)+'</b>')+'</td></tr></tbody></table></div>'+
+ '<div class="card"><h4>Card reconciliation · Visa ••7730</h4><table class="t"><tbody>'+
+  '<tr><td>Ledger balance owed</td><td class="num">'+money(cardBook)+'</td></tr>'+(unc.length?'<tr><td>Add: '+unc.length+' charge(s) awaiting review ('+unc.map(function(t){return t.id}).join(', ')+')</td><td class="num">'+money(cardAdj-cardBook)+'</td></tr>':'')+
+  '<tr><td><b>Adjusted balance owed</b></td><td class="num"><b>'+money(cardAdj)+'</b></td></tr><tr><td>Statement balance owed</td><td class="num">'+money(CARD.closing)+'</td></tr>'+
+  '<tr><td><b>Difference</b></td><td class="num">'+(cardAdj===CARD.closing?'<span class="tag ok">$0.00 · reconciled</span>':'<b style="color:#b91c1c">'+money(cardAdj-CARD.closing)+'</b>')+'</td></tr><tr><td colspan="2"><div class="ev">Card payment C06 matched to bank B17: one entry, not two.</div></td></tr></tbody></table></div></div>'+
+ '<div class="card"><h4>Payment processor settlements · Square<small>Effective fee rate '+pct(fees,gross).toFixed(2)+'%</small></h4><div class="tw"><table class="t"><thead><tr><th>Week</th><th class="num">Gross incl. HST</th><th class="num">Refunds</th><th class="num">Fees</th><th class="num">Expected deposit</th><th class="num">Actual deposit</th><th class="num">Variance</th></tr></thead><tbody>'+sqRows+'</tbody></table></div></div>'+
+ '<div class="card"><h4>Receipt-to-transaction matching</h4><div class="tw"><table class="t"><thead><tr><th>Document</th><th>Vendor</th><th class="num">Total</th><th>Txn</th><th>Evidence</th><th>Status</th></tr></thead><tbody>'+rmatch+'<tr class="dup"><td>IMG_2041.jpg</td><td>SYSCO CANADA</td><td class="num">$612.40</td><td>–</td><td>Duplicate document of sysco_88213.pdf</td><td><span class="tag x">Excluded</span></td></tr></tbody></table></div></div>'+
+ '<div class="card"><h4>Exceptions to clear before close<small>'+ex.length+' open</small></h4><ul class="checks">'+ex.map(function(e){return '<li class="w"><i>!</i><div><b>'+esc(e.t)+'</b><small>'+esc(e.a)+'</small></div></li>'}).join('')+'</ul></div>';
+}
+
+/* ================= 5. journals & trial balance ================= */
+function renderJE(){
+ var J=journals(),f=S.jeFilter;
+ var list=J.filter(function(j){var s=jst(j);return f==='all'||(f==='flag'?(j.flag||!j.balanced||j.badAcct.length):s===f)});
+ var nd=J.filter(function(j){return jst(j)==='draft'}).length,na=J.filter(function(j){return jst(j)==='approved'}).length,np=J.filter(function(j){return jst(j)==='posted'}).length;
+ var cards=list.map(function(j){var s=jst(j);
+  return '<div class="je"><div class="je-h"><b>'+j.id+'</b><span>'+j.date+'</span><span>'+esc(j.memo)+'</span><span class="sp">'+(j.balanced?'<span class="tag ok">Balanced '+money(j.dr)+'</span>':'<span class="tag x">Unbalanced</span>')+
+  (j.badAcct.length?'<span class="tag x">Account not in approved chart: '+j.badAcct.join(', ')+'</span>':'')+
+  (s==='draft'?'<span class="tag dr">Draft</span><button class="sbtn sm ok" data-jap="'+j.id+'">Approve</button>':s==='approved'?'<span class="tag hum">Approved</span>':'<span class="tag ok">Posted</span>')+'</span></div>'+
+  '<table>'+j.lines.map(function(l){return '<tr class="'+(l.cr?'cr':'')+'"><td>'+esc(an(l.acct))+'</td><td class="num">'+(l.dr?money(l.dr,1):'')+'</td><td class="num">'+(l.cr?money(l.cr,1):'')+'</td></tr>'}).join('')+'</table>'+
+  '<div class="src">Source: '+esc(j.src)+'</div>'+(j.flag?'<div class="flag">⚑ '+esc(j.flag)+'</div>':'')+'</div>'}).join('')||'<div class="note-b i">No entries in this view.</div>';
+ // trial balance from posted entries
+ var tb={};Object.keys(OPENING).forEach(function(a){tb[a]=OPENING[a]});
+ var re=0;Object.keys(OPENING).forEach(function(a){re-=OPENING[a]});tb[3500]=re;
+ J.forEach(function(j){if(jst(j)!=='posted')return;j.lines.forEach(function(l){tb[l.acct]=(tb[l.acct]||0)+l.dr-l.cr})});
+ var td=0,tc=0,tbRows=Object.keys(tb).map(Number).sort(function(a,b){return a-b}).filter(function(a){return tb[a]}).map(function(a){var v=tb[a];if(v>0)td+=v;else tc-=v;
+  return '<tr><td>'+esc(an(a))+'</td><td class="num">'+(v>0?money(v,1):'')+'</td><td class="num">'+(v<0?money(-v,1):'')+'</td></tr>'}).join('');
+ var allBankPosted=J.filter(function(j){return j.lines.some(function(l){return l.acct===1000})}).every(function(j){return jst(j)==='posted'})&&reviewList().filter(function(t){return t.src==='bank'}).length===0;
+ $('v-je').innerHTML='<div class="vh"><div><h3>5 · Journal proposals &amp; trial balance</h3><p>Every proposal is checked in code: debits equal credits to the cent and every account is in the approved chart. AI drafts; a person approves; only approved entries can be posted.</p></div></div>'+
+ '<div class="kpis"><div class="kpi"><span>Proposals</span><b>'+J.length+'</b><em class="g">'+J.filter(function(j){return j.balanced}).length+' balanced</em></div><div class="kpi"><span>Draft</span><b>'+nd+'</b></div><div class="kpi"><span>Approved</span><b>'+na+'</b></div><div class="kpi"><span>Posted to the ledger</span><b>'+np+'</b></div></div>'+
+ '<div class="card"><h4>Trial balance · 30 Nov 2026<small>opening balances + posted entries</small></h4><div class="tbg"><div>'+'<div class="tw"><table class="t"><thead><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody>'+tbRows+'<tr><td><b>Totals</b></td><td class="num"><b>'+money(td,1)+'</b></td><td class="num"><b>'+money(tc,1)+'</b></td></tr></tbody></table></div></div><div>'+(np?'':'<div class="note-b i">Nothing posted yet: only opening balances are shown. Approve and post entries to build November’s trial balance.</div>')+'<div class="note-b '+(td===tc?'g':'b')+'">'+(td===tc?'✓ Trial balance is in balance: debits = credits = '+money(td)+'.':'✗ Trial balance out by '+money(td-tc))+'</div>'+'<div class="note-b '+(allBankPosted&&(tb[1000]||0)===BANK.closing?'g':'i')+'">'+(allBankPosted?((tb[1000]||0)===BANK.closing?'✓ Chequing ties to the bank statement: '+money(BANK.closing)+'.':'Chequing '+money(tb[1000]||0)+' vs statement '+money(BANK.closing)+'.'):'Chequing will tie to the statement ('+money(BANK.closing)+') once every bank item is reviewed and posted.')+'</div>'+(-(tb[2100]||0)===CARD.closing&&np?'<div class="note-b g">✓ Visa card ties to the statement: '+money(CARD.closing)+' owed.</div>':'')+((tb[1060]||0)?'<div class="note-b w">Square clearing carries '+money(tb[1060])+': the unexplained payout shortfall, kept visible instead of written off.</div>':'')+'</div></div></div>'+'<div class="jtools"><div class="seg">'+[['all','All'],['draft','Draft'],['approved','Approved'],['posted','Posted'],['flag','Flagged']].map(function(o){return '<button data-jf="'+o[0]+'" class="'+(f===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'+'<span style="flex:1"></span><button class="sbtn sm ghost" id="j-apall">Approve all balanced drafts</button><button class="sbtn sm ghost" id="j-tryai">Let the AI post drafts</button><button class="sbtn sm" id="j-post">Post approved entries</button></div><div id="j-msg"></div>'+cards;
+ document.querySelectorAll('[data-jf]').forEach(function(b){b.onclick=function(){S.jeFilter=b.dataset.jf;renderJE()}});
+ document.querySelectorAll('[data-jap]').forEach(function(b){b.onclick=function(){var j=J.filter(function(x){return x.id===b.dataset.jap})[0];if(!j.balanced||j.badAcct.length){return}setJst(j,'approved');log('Human','Approved <b>'+j.id+'</b> '+esc(j.memo)+' ('+money(j.dr)+').','approver=accountant');renderJE();badges()}});
+ $('j-apall').onclick=function(){var k=0;J.forEach(function(j){if(jst(j)==='draft'&&j.balanced&&!j.badAcct.length){setJst(j,'approved');k++}});log('Human','Bulk-approved <b>'+k+'</b> balanced drafts after review.','approver=accountant');renderJE();badges()};
+ $('j-tryai').onclick=function(){log('Blocked','AI agent attempted to post '+nd+' draft entr'+(nd===1?'y':'ies')+'. Rejected: posting requires a human approval on each entry.','policy=P-01 no_unapproved_posting · actor=agent');$('j-msg').innerHTML='<div class="note-b b">Blocked by policy P-01: the AI cannot post journal entries or release statements. Each entry needs a person’s approval first.</div>'};
+ $('j-post').onclick=function(){var k=0;J.forEach(function(j){if(jst(j)==='approved'){setJst(j,'posted');k++}});
+  if(!k){$('j-msg').innerHTML='<div class="note-b w">No approved entries to post. Approve drafts first.</div>';return}
+  log('Human','Posted <b>'+k+'</b> approved entries to the general ledger.','actor=accountant · gl_batch=nov26-'+S.logN);renderJE();badges()};
+}
+
+/* ================= 6. financial assistant ================= */
+function fin(){
+ var J=journals(),a={};J.forEach(function(j){j.lines.forEach(function(l){a[l.acct]=(a[l.acct]||0)+l.dr-l.cr})});
+ var g=function(n){return a[n]||0},sum=function(t){var s=0;Object.keys(a).forEach(function(k){if(ACC[k]&&ACC[k][1]===t)s+=a[k]});return s};
+ var rev=-sum('revenue'),cogs=sum('cogs'),opex=sum('expense');
+ var sqGross=SQUARE.reduce(function(x,s){return x+s.sales+s.tax},0),sqFees=SQUARE.reduce(function(x,s){return x+s.fees},0);
+ var pending=reviewList();
+ return{J:J,a:a,g:g,rev:rev,cogs:cogs,opex:opex,gp:rev-cogs,gm:pct(rev-cogs,rev),ni:rev-cogs-opex,dairy:g(5010),coffee:g(5000),food:g(5020),bakery:g(5030),pack:g(5050),
+  feeRate:pct(sqFees,sqGross),delivRate:pct(UBER.comm,UBER.sales),cash:(OPENING[1000]||0)+g(1000),pending:pending,pendAmt:pending.reduce(function(x,t){return x+t.amt},0),
+  jeFor:function(acct){return J.filter(function(j){return j.lines.some(function(l){return l.acct===acct})}).map(function(j){return j.id})}};
+}
+function readiness(F){
+ var ex=exceptions(),J=F.J;
+ return[
+  ['Bank & card statements foot',true],['Duplicates resolved (1 row, 1 document)',true],['Chart of accounts approved',S.coaApproved],
+  ['Review queue cleared',F.pending.length===0],['All journal proposals balanced',J.every(function(j){return j.balanced})],
+  ['All entries approved & posted',J.length>0&&J.every(function(j){return jst(j)==='posted'})],['Square settlement variance explained',false],
+  ['Savings statement received',false],['Payroll register received',false],['Missing receipts collected',ex.filter(function(e){return e.k.indexOf('rc')===0}).length===0]
+ ];
+}
+function renderAI(){
+ var F=fin(),R=readiness(F),done=R.filter(function(r){return r[1]}).length,pc=Math.round(done/R.length*100);
+ var prevRev=PRIOR.rev[1],revCh=pct(F.rev-prevRev,prevRev),dairyCh=pct(F.dairy-PRIOR.dairy[1],PRIOR.dairy[1]);
+ var circ=2*Math.PI*30;
+ $('v-ai').innerHTML='<div class="vh"><div><h3>6 · Financial assistant</h3><p>Figures are calculated by code from the journal proposals; the assistant explains them, cites its sources and says when it does not have the data.</p></div></div>'+
+ (F.pending.length?'<div class="note-b w">'+F.pending.length+' transaction(s) are still in review ('+money(F.pendAmt)+') and are left out of these figures until approved.</div>':'')+
+ '<div class="kpis"><div class="kpi"><span>Revenue, November</span><b>'+money(F.rev)+'</b><em class="'+(revCh>=0?'g':'r')+'">'+(revCh>=0?'+':'')+revCh.toFixed(1)+'% vs Oct</em></div><div class="kpi"><span>Gross margin</span><b>'+F.gm.toFixed(1)+'%</b><em class="a">COGS '+money(F.cogs)+'</em></div><div class="kpi"><span>Dairy cost</span><b>'+money(F.dairy)+'</b><em class="r">+'+dairyCh.toFixed(0)+'% vs Oct</em></div><div class="kpi"><span>Chequing balance</span><b>'+money(F.cash)+'</b><em class="'+(F.cash<OPENING[1000]?'a':'g')+'">'+money(F.cash-OPENING[1000])+' in Nov</em></div></div>'+
+ '<div class="two"><div><div class="chat" id="chat"></div><div class="qchips">'+['How did we do in November?','Is dairy spend unusual?','What are we paying in fees?','What was our labour cost?','Can we afford a $15,000 espresso machine?','Are we ready to close the month?'].map(function(q){return '<button>'+q+'</button>'}).join('')+'</div>'+
+ '<form class="chat-in" id="chat-f"><input id="chat-i" placeholder="Ask about November’s numbers…" autocomplete="off"><button class="sbtn">Ask</button></form></div>'+
+ '<div><div class="card"><h4>Close readiness</h4><div class="ring"><svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="30" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="37" cy="37" r="30" fill="none" stroke="'+(pc>=80?'#16a34a':'#f59e0b')+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(circ*pc/100)+' '+circ+'" transform="rotate(-90 37 37)"/></svg><div><b>'+pc+'%</b><div class="ev">'+done+' of '+R.length+' checks passed</div></div></div><div class="ready">'+R.map(function(r){return '<div class="'+(r[1]?'y':'n')+'"><i>'+(r[1]?'✓':'!')+'</i>'+esc(r[0])+'</div>'}).join('')+'</div></div>'+
+ '<div class="card"><h4>Anomalies spotted</h4><ul class="checks"><li class="w"><i>!</i><div><b>Dairy up '+dairyCh.toFixed(0)+'% while revenue moved '+revCh.toFixed(1)+'%</b><small>'+money(F.dairy)+' vs '+money(PRIOR.dairy[1])+' in October ('+F.jeFor(5010).join(', ')+')</small></div></li><li class="w"><i>!</i><div><b>Delivery commission '+F.delivRate.toFixed(1)+'% of delivery sales</b><small>vs Square fees of '+F.feeRate.toFixed(2)+'%</small></div></li><li class="w"><i>!</i><div><b>Personal charge on company card</b><small>NETFLIX.COM $20.99 charged to shareholder account</small></div></li></ul></div></div></div>';
+ var chat=$('chat');
+ function add(cls,html){var m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;chat.appendChild(m);chat.scrollTop=chat.scrollHeight}
+ if(!S.chat.length)S.chat.push(['bot','Hi. I have November’s proposed ledger for Northside Grind Café: '+F.J.length+' journal proposals built from 12 documents. Ask me about results, costs or close readiness. I only answer from verified figures and I will tell you when data is missing.']);
+ S.chat.forEach(function(m){add(m[0],m[1])});
+ function ask(q){S.chat.push(['me',esc(q)]);add('me',esc(q));var a=answer(q,fin());S.chat.push(['bot',a]);setTimeout(function(){add('bot',a)},250);log('System','Assistant answered: “'+esc(q)+'” from computed figures.','assistant=fin-explainer v0.9 · numbers from code, not the model')}
+ document.querySelectorAll('#v-ai .qchips button').forEach(function(b){b.onclick=function(){ask(b.textContent)}});
+ $('chat-f').onsubmit=function(e){e.preventDefault();var v=$('chat-i').value.trim();if(v){ask(v);$('chat-i').value=''}};
+}
+function cite(ids){return '<div class="cite">'+ids.map(function(i){return '<span>'+esc(i)+'</span>'}).join('')+'</div>'}
+function answer(q,F){
+ q=q.toLowerCase();var revCh=pct(F.rev-PRIOR.rev[1],PRIOR.rev[1]);
+ var prevGm=pct(PRIOR.rev[1]-(PRIOR.coffee[1]+PRIOR.dairy[1]+PRIOR.food[1]+PRIOR.bakery[1]+PRIOR.pack[1]),PRIOR.rev[1]);
+ if(/how did|november|perform|results|profit/.test(q))return 'Revenue was <b>'+money(F.rev)+'</b> ('+(revCh>=0?'+':'')+revCh.toFixed(1)+'% vs October’s '+money(PRIOR.rev[1])+'): counter sales '+money(-F.g(4000))+' and delivery '+money(-F.g(4200))+'. Cost of goods was '+money(F.cogs)+', a gross margin of <b>'+F.gm.toFixed(1)+'%</b> against '+prevGm.toFixed(1)+'% in October. The biggest driver is dairy.'+cite(F.jeFor(4000).slice(0,4).concat(F.jeFor(4200)))+'<div class="lim">Limit: operating profit is not shown because the payroll register is missing, so wages for November are not yet booked.</div>';
+ if(/dairy|milk|unusual|anomal/.test(q)){var ch=pct(F.dairy-PRIOR.dairy[1],PRIOR.dairy[1]);return 'Yes. Dairy cost <b>'+money(F.dairy)+'</b> in November vs '+money(PRIOR.dairy[1])+' in October and '+money(PRIOR.dairy[0])+' in September: <b>+'+ch.toFixed(0)+'%</b>, while revenue changed '+revCh.toFixed(1)+'%. Two Prestige Dairy invoices make up the total. Worth checking for a price increase, a larger order held as stock, or waste.'+cite(F.jeFor(5010))+'<div class="lim">One invoice date was unreadable, so the split between weeks is based on bank dates.</div>'}
+ if(/fee|merchant|square|commission|uber/.test(q))return 'Square fees were <b>'+money(F.g(6300))+'</b>, '+F.feeRate.toFixed(2)+'% of card sales including tax, in line with September and October ('+PRIOR.feeRate[0]+'%, '+PRIOR.feeRate[1]+'%). Uber Eats commission was <b>'+money(UBER.comm)+'</b>, '+F.delivRate.toFixed(1)+'% of delivery sales. Each delivery dollar costs about '+(F.delivRate/F.feeRate).toFixed(0)+'× more to collect than a counter sale; worth reviewing delivery menu prices.'+cite(F.jeFor(6300).concat(F.jeFor(6970)));
+ if(/labour|labor|wage|payroll|staff/.test(q))return 'I can’t give November’s labour cost yet. The bank shows two payroll net-pay batches totalling <b>'+money(F.g(2300))+'</b>, but net pay leaves out income tax, CPP and EI deductions and the employer’s share, so the true cost is higher. Upload the payroll register and I’ll book wages and calculate labour as a % of sales.'+cite(F.jeFor(2300))+'<div class="lim">Not answered on purpose: guessing gross wages from net pay would give a wrong number.</div>';
+ if(/afford|buy|espresso machine|15,?000|invest/.test(q))return 'Here is what the ledger shows: chequing ends November at <b>'+money(F.cash)+'</b> and savings had '+money(OPENING[1010]+F.g(1010))+' after the November transfer (savings statement not yet received). Against that: the equipment loan has '+money(LOAN.after)+' outstanding at '+money(c(1150))+' a month, net HST of '+money(-(F.g(2200)+OPENING[2200])-(F.g(2205)+OPENING[2205]))+' (collected less input tax credits) is owed to CRA, and payroll remittances are not yet known. A $15,000 cash purchase would leave very little buffer. I would not call it affordable without a 13-week cash forecast; financing or a lease is worth comparing.'+cite(F.jeFor(2400).concat(F.jeFor(1010)))+'<div class="lim">Not a recommendation: I am missing payroll remittances and the savings statement.</div>';
+ if(/close|ready|month.?end/.test(q)){var R=readiness(F),open=R.filter(function(r){return !r[1]});return 'Not yet: <b>'+(R.length-open.length)+' of '+R.length+'</b> checks pass. Still open: '+open.map(function(r){return /^Square/.test(r[0])?r[0]:r[0].charAt(0).toLowerCase()+r[0].slice(1)}).join('; ')+'. The Square shortfall of $50.00 is sitting in the clearing account until it is explained.'}
+ if(/revenue|sales/.test(q))return 'Revenue was <b>'+money(F.rev)+'</b>: counter sales '+money(-F.g(4000))+' (after $40.00 of refunds) and Uber Eats '+money(-F.g(4200))+'. The $904.00 catering payment is not November revenue: it settled invoice INV-1042, recognised in October.'+cite(F.jeFor(4000).concat(F.jeFor(4200)));
+ return 'I can only answer from November’s verified ledger. Try asking about results, dairy costs, fees, labour, affordability of a purchase or close readiness.';
+}
+
+/* ================= boot ================= */
+function boot(){
+ S=fresh();$('log').innerHTML='';
+ ['coa','cat','rec','je','ai'].forEach(function(v){$('v-'+v).innerHTML=''});
+ $('docs-out').innerHTML='';drawDocs([]);document.querySelectorAll('#pipe span').forEach(function(p){p.className=''});
+ var b=$('btn-process');b.disabled=false;b.textContent='▶ Process documents';b.onclick=process;
+ meter();go('docs');badges();
+ log('System','Workspace ready. 12 documents uploaded by the owner, waiting to be processed.','tenant=ngc-0142 · isolation=RLS');
+}
+$('reset').onclick=boot;
+boot();
+// deep link for screenshots: ?step=cat&auto=1
+var qs=new URLSearchParams(location.search);
+if(qs.get('auto')){var bt=$('btn-process');process();setTimeout(function(){
+ if(qs.get('coa'))S.coaApproved=true;
+ if(qs.get('post')){reviewList().forEach(function(t){S.res[t.id]=Object.assign({},S.res[t.id],{status:'approved',method:'Human',conf:1,acct:t.id==='B20'?6960:t.id==='C07'?6960:S.res[t.id].acct})});journals().forEach(function(j){setJst(j,'posted')})}
+ meter();if(qs.get('step'))go(qs.get('step'));
+ if(qs.get('ask')){var bs=document.querySelectorAll('#v-ai .qchips button');[0,3].forEach(function(i,k){setTimeout(function(){bs[i].click()},k*400)})}
+ var d=document.getElementById('demo');if(d)d.scrollIntoView();
+},DOCS.length*170+400)}
+})();
+</script>
+</body>
+</html>
